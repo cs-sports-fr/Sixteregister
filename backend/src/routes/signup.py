@@ -9,6 +9,8 @@ from infra.prisma import getPrisma  # type: ignore
 
 from .utils import (
     send_welcome_email,
+    is_registration_open,
+    ensure_registration_open,
 )
 
 signup_router = APIRouter(prefix="/signup", tags=["sign-up"])
@@ -29,8 +31,17 @@ def hash_password(password: str) -> str:
     return CryptContext(schemes=["bcrypt"]).hash(password)
 
 
+@signup_router.get("/status")
+async def registration_status():
+    """Route publique (sans connexion) : indique au front si les inscriptions sont ouvertes."""
+    return {"isRegistrationOpen": await is_registration_open()}
+
+
 @signup_router.post("/")
 async def sign_up(signup_data: Signup):
+    # Création de compte impossible tant que l'interrupteur « Inscription ouverte » est éteint
+    await ensure_registration_open()
+
     already_existing_user = await prisma.user.find_unique(
         where=_UserWhereUnique_email_Input(email=signup_data.email)
     )
