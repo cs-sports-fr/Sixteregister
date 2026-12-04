@@ -33,6 +33,7 @@ from .utils import (
 
 from infra.prisma import getPrisma  # type: ignore
 from routes.auth.utils import check_super_admin, check_user, check_admin, generate_password  # type: ignore
+from routes.utils import ensure_registration_open  # type: ignore
 
 teams_router = APIRouter(
     prefix="/teams",
@@ -54,6 +55,9 @@ async def create_team(
     participants: List[ParticipantInput],
     user: Annotated[User, Depends(check_user)],
 ):
+    # Création d'équipe impossible tant que l'interrupteur « Inscription ouverte » est éteint
+    await ensure_registration_open()
+
     existing_team = await prisma.team.find_first(
         where=TeamWhereInput(name=name)
     )

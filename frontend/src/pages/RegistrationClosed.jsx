@@ -1,48 +1,86 @@
-import { useNavigate } from "react-router-dom";
-import { useAuth } from "../provider/authProvider";
-import { useState } from "react";
-import { Box, Button, Grid, InputLabel, Link, TextField, Typography } from "@mui/material";
-// eslint-disable-next-line no-unused-vars
-import { validateEmail } from "../service/validation";
-import { ApiTossNotConnected } from "../service/axios";
-import { useSnackbar } from "../provider/snackbarProvider";
-import DividerText from "../components/DividerText";
+import { Box, Button, Typography } from "@mui/material";
 import LayoutAuthenticated from "../components/layouts/LayoutAuthenticated";
+import { sixte, fonts } from "../themes/sixte";
 
+// Page affichée à la place du formulaire d'inscription quand l'interrupteur
+// « Inscription ouverte » est éteint dans le tableau de bord super-admin.
 const RegistrationClosed = () => {
-    
     const isDarkMode = false;
 
     return (
         <LayoutAuthenticated isDarkMode={isDarkMode}>
-            <Grid container spacing={2} height={'102vh'}>
-                <Grid item md={6} xs={12}
+            <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, minHeight: '100vh' }}>
+                {/* Texte */}
+                <Box
                     sx={{
+                        flex: 1,
+                        backgroundColor: sixte.ink,
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'center',
-                        alignItems: 'center',
-                    }} > 
-                    <Typography variant="h3" sx={{color:'primary.main'}}>Inscriptions fermées ! <br/> Les inscriptions ouvrent le 15 janvier ! </Typography>
-                    <Box>
-                    <Button href="/" variant="lighter" sx={{ mt: 2, width: '100%', backgroundColor: '#afc4e2', color: '#093274' }}>Retour au site</Button>
-
+                        padding: { xs: '9rem 1.5rem 4rem', md: '4rem 5rem' },
+                    }}
+                >
+                    <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', mb: '1rem' }}>
+                        <Box sx={{ width: '2rem', height: '3px', backgroundColor: sixte.pink }} />
+                        <Typography
+                            sx={{
+                                fontFamily: fonts.body,
+                                fontWeight: 700,
+                                fontSize: '0.9rem',
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.18em',
+                                color: sixte.cream,
+                            }}
+                        >
+                            Inscriptions fermées !
+                        </Typography>
                     </Box>
+                    <Typography
+                        variant="h3"
+                        sx={{
+                            fontFamily: fonts.display,
+                            fontWeight: 900,
+                            fontSize: { xs: '3rem', md: '4.5rem' },
+                            lineHeight: 0.95,
+                            textTransform: 'uppercase',
+                            color: sixte.cream,
+                            mb: '2.5rem',
+                        }}
+                    >
+                        Les inscriptions ouvrent le{' '}
+                        <Box component="span" sx={{ color: sixte.pink }}>14 décembre</Box> !
+                    </Typography>
+                    <Button
+                        href="/"
+                        sx={{
+                            width: 'fit-content',
+                            height: 'auto',
+                            padding: '0.8rem 2rem',
+                            backgroundColor: sixte.pink,
+                            color: sixte.white,
+                            borderRadius: '2px',
+                            fontWeight: 700,
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.12em',
+                            '&:hover': { backgroundColor: sixte.pinkDeep },
+                        }}
+                    >
+                        Retour au site
+                    </Button>
+                </Box>
 
-                </Grid>
-                <Grid item md={6} xs={12}
+                {/* Photo */}
+                <Box
                     sx={{
+                        flex: 1,
+                        minHeight: { xs: '40vh', md: 'auto' },
                         backgroundImage: 'url(/images/stade.jpg)',
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'center',
-                        alignItems: 'center',
                     }}
-                >
-                </Grid>
-            </Grid>
+                />
+            </Box>
         </LayoutAuthenticated>
     );
 };

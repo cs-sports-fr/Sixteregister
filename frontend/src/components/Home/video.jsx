@@ -1,13 +1,14 @@
 import React, { useRef, useEffect } from 'react';
 import { Box, Typography } from '@mui/material';
-import palette from '../../themes/palette';
+import { sixte, rule } from '../../themes/sixte';
+import SectionHeading, { Accent } from '../vitrine/SectionHeading';
 
 const Video = () => {
     const videoRef = useRef(null);
 
     useEffect(() => {
         if (videoRef.current) {
-            videoRef.current.currentTime = 2; 
+            videoRef.current.currentTime = 2;
         }
     }, []);
 
@@ -15,87 +16,68 @@ const Video = () => {
         <Box
             id="video"
             sx={{
-                // background: `linear-gradient(135deg, ${palette.secondary.dark} 0%, #0a2540 100%)`,
-                background: 'white',
-                padding: { xs: '4rem 2rem', md: '5rem 3rem' },
-                position: 'relative',
-                overflow: 'hidden',
+                backgroundColor: sixte.sand,
+                padding: { xs: '4rem 1.25rem', md: '6rem 3rem' },
             }}
         >
-            {/* Header Section */}
-            <Box sx={{ textAlign: 'center', marginBottom: '4rem' }}>
-                <Typography
-                    variant="h2"
-                    sx={{
-                        fontWeight: '600',
-                        marginBottom: '0.5rem',
-                        fontSize: { xs: '0.9rem', sm: '1rem' },
-                        textTransform: 'uppercase',
-                        color: palette.primary.red,
-                        letterSpacing: '2px',
-                    }}
-                >
-                    Récap Sixte 2025
-                </Typography>
-                <Typography
-                    variant="h2"
-                    sx={{
-                        fontWeight: 'bold',
-                        fontSize: { xs: '2rem', sm: '3rem' },
-                        color: palette.primary.dark,
-                        textTransform: 'uppercase',
-                        marginBottom: '1rem',
-                    }}
-                >
-                    Le{' '}
-                    <Box 
-                        component="span" 
-                        sx={{ 
-                            color: palette.primary.red,
-                            textShadow: '0 0 20px rgba(255, 107, 107, 0.4)',
-                        }}
-                    >
-                        SIXTE
-                    </Box>
-                    {' '}ça ressemble à quoi ?
-                </Typography>
-            </Box>
-
-            {/* Content Container */}
             <Box
                 sx={{
                     display: 'flex',
                     flexDirection: { xs: 'column', md: 'row' },
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: { xs: '3rem', md: '4rem' },
-                    maxWidth: '1400px',
+                    alignItems: { xs: 'stretch', md: 'center' },
+                    gap: { xs: '2.5rem', md: '4rem' },
+                    maxWidth: '1300px',
                     margin: '0 auto',
                 }}
             >
-                {/* Video Container with Modern Card Style */}
-                <Box
-                    sx={{
-                        flex: 1,
-                        width: '100%',
-                        maxWidth: { xs: '100%', md: '600px' },
-                    }}
-                >
-                    <Box
+                {/* Texte */}
+                <Box sx={{ flex: '1 1 0', minWidth: 0 }}>
+                    <SectionHeading
+                        align="left"
+                        kicker="Récap Sixte 2025"
+                        title={<>Le <Accent>SIXTE</Accent> ça ressemble à quoi ?</>}
+                        sx={{ mb: '1.5rem' }}
+                    />
+                    <Typography
                         sx={{
-                            borderRadius: '20px',
-                            overflow: 'hidden',
-                            boxShadow: '0 20px 60px rgba(255, 107, 107, 0.3)',
-                            border: `2px solid ${palette.primary.red}`,
-                            backgroundColor: 'black',
-                            position: 'relative',
-                            '&:hover': {
-                                boxShadow: '0 25px 70px rgba(255, 107, 107, 0.4)',
-                                transform: 'translateY(-5px)',
-                                transition: 'all 0.3s ease',
-                            },
+                            fontSize: { xs: '1.05rem', md: '1.15rem' },
+                            lineHeight: 1.7,
+                            color: sixte.ink,
+                            marginBottom: '1.5rem',
+                            maxWidth: '520px',
                         }}
                     >
+                        Toutes ces promesses, c&apos;est très bien, mais concrètement à quoi ressemble le SIXTE ?
+                        Découvre en vidéo l&apos;ambiance et les moments forts de l&apos;édition précédente !
+                    </Typography>
+                    <Typography
+                        sx={{
+                            fontSize: '0.8rem',
+                            textTransform: 'uppercase',
+                            color: sixte.inkSoft,
+                            letterSpacing: '0.12em',
+                            lineHeight: 1.6,
+                            fontWeight: 600,
+                            paddingTop: '1rem',
+                            borderTop: rule,
+                            maxWidth: '520px',
+                        }}
+                    >
+                        Récapitulatif du Sixte 2025 réalisé par l&apos;association Hyris de CentraleSupélec
+                    </Typography>
+                </Box>
+
+                {/* Vidéo : cadre épais avec un bloc rose décalé derrière */}
+                <Box sx={{ flex: '1.2 1 0', minWidth: 0, position: 'relative', mr: { xs: '10px', md: '14px' }, mb: { xs: '10px', md: '14px' } }}>
+                    <Box
+                        sx={{
+                            position: 'absolute',
+                            inset: 0,
+                            transform: { xs: 'translate(10px, 10px)', md: 'translate(14px, 14px)' },
+                            backgroundColor: sixte.pink,
+                        }}
+                    />
+                    <Box sx={{ position: 'relative', border: rule, backgroundColor: 'black' }}>
                         <video
                             ref={videoRef}
                             style={{
@@ -110,62 +92,6 @@ const Video = () => {
                             <source src="/images/recap-sixte.mp4" type="video/mp4" />
                             Votre navigateur ne supporte pas la lecture vidéo.
                         </video>
-                    </Box>
-                </Box>
-
-                {/* Text Container */}
-                <Box
-                    sx={{
-                        flex: 1,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'center',
-                        alignItems: { xs: 'center', md: 'flex-start' },
-                        textAlign: { xs: 'center', md: 'left' },
-                        color: 'white',
-                        maxWidth: { xs: '100%', md: '500px' },
-                    }}
-                >
-                    <Box
-                        sx={{
-                            backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                            backdropFilter: 'blur(10px)',
-                            borderRadius: '20px',
-                            padding: '2.5rem',
-                            border: '2px solid rgba(255, 255, 255, 0.2)',
-                            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.2)',
-                        }}
-                    >
-                        <Typography
-                            sx={{
-                                fontSize: { xs: '1rem', md: '1.1rem' },
-                                lineHeight: 1.8,
-                                color: palette.primary.dark,
-                                marginBottom: '2rem',
-                            }}
-                        >
-                            Toutes ces promesses, c&apos;est très bien, mais concrètement à quoi ressemble le SIXTE ?
-                            Découvre en vidéo l&apos;ambiance et les moments forts de l&apos;édition précédente !
-                        </Typography>
-
-                        <Box
-                            sx={{
-                                paddingTop: '1.5rem',
-                                borderTop: `2px solid ${palette.primary.red}`,
-                            }}
-                        >
-                            <Typography
-                                sx={{
-                                    fontSize: '0.85rem',
-                                    textTransform: 'uppercase',
-                                    color: palette.grey[700],
-                                    letterSpacing: '1px',
-                                    lineHeight: 1.6,
-                                }}
-                            >
-                                Récapitulatif du Sixte 2025 réalisé par l&apos;association Hyris de CentraleSupélec
-                            </Typography>
-                        </Box>
                     </Box>
                 </Box>
             </Box>

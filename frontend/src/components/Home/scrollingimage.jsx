@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Box, Typography, IconButton } from '@mui/material';
-import { ArrowBackIos, ArrowForwardIos } from '@mui/icons-material';
+import { ArrowBack, ArrowForward } from '@mui/icons-material';
+import { sixte, fonts } from '../../themes/sixte';
 
 const ScrollingImages = () => {
   // Images for the carousel with associated text
   const slides = [
     {
       image: '/images/equipe_etoile.jpg',
-      title: 'Samedi 7 Février 2026',
+      title: 'Samedi 6 Février 2027',
       subtitle: 'TOURNOI DE FOOTBALL À 7',
     },
     {
@@ -23,20 +24,20 @@ const ScrollingImages = () => {
     {
       image: '/images/coupe.jpg',
       title: 'Des souvenirs inoubliables',
-      subtitle: 'REJOIGNEZ L\'AVENTURE DU SIXTE 2026',
+      subtitle: 'REJOIGNEZ L\'AVENTURE DU SIXTE 2027',
     },
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Auto-scroll every 4 seconds
+  // Auto-scroll every 5 seconds (le minuteur repart à zéro à chaque changement de diapo)
   useEffect(() => {
-    const interval = setInterval(() => {
+    const timeout = setTimeout(() => {
       setCurrentIndex((prevIndex) => (prevIndex === slides.length - 1 ? 0 : prevIndex + 1));
-    }, 4000);
+    }, 5000);
 
-    return () => clearInterval(interval);
-  }, [slides.length]);
+    return () => clearTimeout(timeout);
+  }, [currentIndex, slides.length]);
 
   // Handlers for navigation
   const handlePrev = () => {
@@ -47,144 +48,194 @@ const ScrollingImages = () => {
     setCurrentIndex((prevIndex) => (prevIndex === slides.length - 1 ? 0 : prevIndex + 1));
   };
 
+  const arrowSx = {
+    width: '3rem',
+    height: '3rem',
+    borderRadius: '2px',
+    border: `2px solid ${sixte.cream}`,
+    color: sixte.cream,
+    transition: 'background-color 0.2s ease, color 0.2s ease',
+    '&:hover': { backgroundColor: sixte.cream, color: sixte.ink },
+  };
+
   return (
     <Box
       sx={{
         position: 'relative',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        height: '75vh',
+        height: { xs: '92vh', md: '100vh' },
+        minHeight: '560px',
         overflow: 'hidden',
-        paddingTop: { xs: '0rem', md: '7rem', lg: '10rem' },
+        backgroundColor: sixte.ink,
       }}
     >
-      {/* Image Carousel */}
-      <Box
-        component="img"
-        src={slides[currentIndex].image}
-        alt={`carousel-${currentIndex}`}
+      {/* Images : toutes superposées, seule l'active est visible (fondu enchaîné) */}
+      {slides.map((slide, index) => (
+        <Box
+          key={slide.image}
+          component="img"
+          src={slide.image}
+          alt=""
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center 50%',
+            // Pour revenir à l'effet bleu (« duotone ») : remettre la ligne ci-dessous et le calque bleu plus bas
+            // filter: 'grayscale(1) contrast(1.05) brightness(1.5)',
+            opacity: index === currentIndex ? 1 : 0,
+            transition: 'opacity 0.9s ease',
+          }}
+        />
+      ))}
+
+      {/* Calque bleu en mode « multiply » : teinte les photos aux couleurs du Sixte (désactivé pour l'instant) */}
+      {/* <Box
         sx={{
-          width: '100%',
-          height: '100vh',
-          objectFit: 'cover',
-          objectPosition: 'center 50%',
           position: 'absolute',
-          zIndex: -2,
+          inset: 0,
+          backgroundColor: sixte.blue,
+          mixBlendMode: 'multiply',
+          opacity: 0.8, // intensité du filtre bleu : plus la valeur est basse, plus la photo est claire
+        }}
+      /> */}
+      {/* Assombrit le bas de l'image pour que le texte reste lisible */}
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          background: `linear-gradient(to top, ${sixte.ink} 0%, rgba(20, 32, 58, 0) 45%)`,
+          opacity: 0.55,
         }}
       />
 
-      {/* Dark Overlay */}
+      {/* Texte de la diapo */}
       <Box
         sx={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          backgroundColor: 'rgba(0, 0, 0, 0.5)', // Adjust opacity to control the darkness
-          zIndex: -1,
-        }}
-      />
-
-      {/* Overlay Content */}
-      <Box
-        sx={{
-          textAlign: 'center',
-          color: 'white',
-          zIndex: 1,
-          position: 'relative',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          minHeight: '400px',
+          left: { xs: '1.25rem', md: '3rem' },
+          right: { xs: '1.25rem', md: '3rem' },
+          bottom: { xs: '13rem', md: '10rem' },
+          maxWidth: '1100px',
+          color: sixte.cream,
         }}
       >
         <Box
+          key={currentIndex} // change à chaque diapo, ce qui relance l'animation d'apparition
           sx={{
-            minHeight: '120px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            mb: 5,
+            animation: 'heroIn 0.6s ease-out',
+            '@keyframes heroIn': {
+              '0%': { opacity: 0, transform: 'translateY(16px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' },
+            },
           }}
         >
-          <Typography variant="h5" sx={{ fontWeight: 'bold', mb: 3 }}>
+          <Typography
+            sx={{
+              display: 'inline-block',
+              fontFamily: fonts.body,
+              fontWeight: 700,
+              fontSize: { xs: '0.85rem', md: '1rem' },
+              textTransform: 'uppercase',
+              letterSpacing: '0.18em',
+              color: sixte.white,
+              backgroundColor: sixte.pink,
+              padding: '0.35rem 0.75rem',
+              mb: '1rem',
+            }}
+          >
             {slides[currentIndex].title}
           </Typography>
-          <Typography variant="h2" sx={{ fontWeight: 'bold' }}>
+          <Typography
+            variant="h1"
+            sx={{
+              fontFamily: fonts.display,
+              fontWeight: 900,
+              fontSize: { xs: '3rem', sm: '4.5rem', md: '6.5rem', lg: '7.5rem' },
+              lineHeight: 0.9,
+              color: sixte.cream,
+              textTransform: 'uppercase',
+              textWrap: 'balance', // répartit les mots sur les lignes pour éviter un mot seul à la fin
+              textShadow: '0 2px 12px rgba(20, 32, 58, 0.55)', // ombre discrète pour rester lisible sur les photos claires
+            }}
+          >
             {slides[currentIndex].subtitle}
-          </Typography>
-        </Box>
-        <Box 
-          sx={{ 
-            display: 'flex', 
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 2,
-            backgroundColor: 'rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(10px)',
-            borderRadius: '15px',
-            padding: '1rem 1.5rem',
-            border: '2px solid rgba(255, 255, 255, 0.3)',
-            minWidth: '500px',
-            minHeight: '150px',
-          }}
-        >
-          <Typography 
-            sx={{ 
-              color: 'white', 
-              fontSize: { xs: '1.2rem', md: '1.5rem' },
-              fontWeight: '400',
-              letterSpacing: '1px',
-            }}
-          >
-            Ouverture des inscriptions le
-          </Typography>
-          <Typography 
-            sx={{ 
-              color: 'primary.red',
-              fontSize: { xs: '1.5rem', md: '2rem' },
-              fontWeight: 'bold',
-              textShadow: '0 0 20px rgba(255, 107, 107, 0.5)',
-              letterSpacing: '2px',
-            }}
-          >
-            15 DÉCEMBRE 2025
           </Typography>
         </Box>
       </Box>
 
-      {/* Navigation Arrows */}
-      <IconButton
-        onClick={handlePrev}
+      {/* Encart date d'ouverture des inscriptions */}
+      <Box
         sx={{
           position: 'absolute',
-          left: '20px',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          color: 'white',
-          backgroundColor: 'transparent',
-          '&:hover': { backgroundColor: 'transparent' },
+          right: { xs: '1.25rem', md: '3rem' },
+          bottom: { xs: '5.5rem', md: '2.5rem' },
+          left: { xs: '1.25rem', md: 'auto' },
+          backgroundColor: sixte.cream,
+          color: sixte.ink,
+          borderLeft: `8px solid ${sixte.pink}`,
+          padding: { xs: '1rem 1.25rem', md: '1.25rem 1.75rem' },
         }}
       >
-        <ArrowBackIos />
-      </IconButton>
-      <IconButton
-        onClick={handleNext}
+        <Typography
+          sx={{
+            fontFamily: fonts.body,
+            color: sixte.inkSoft,
+            fontSize: { xs: '0.8rem', md: '0.9rem' },
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.14em',
+          }}
+        >
+          Ouverture des inscriptions le
+        </Typography>
+        <Typography
+          sx={{
+            fontFamily: fonts.display,
+            color: sixte.blue,
+            fontSize: { xs: '2rem', md: '2.8rem' },
+            fontWeight: 900,
+            lineHeight: 1,
+          }}
+        >
+          14 DÉCEMBRE 2026
+        </Typography>
+      </Box>
+
+      {/* Navigation : flèches + barres de progression cliquables */}
+      <Box
         sx={{
           position: 'absolute',
-          right: '20px',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          color: 'white',
-          backgroundColor: 'transparent',
-          '&:hover': { backgroundColor: 'transparent' },
+          left: { xs: '1.25rem', md: '3rem' },
+          bottom: { xs: '1.5rem', md: '2.5rem' },
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.75rem',
         }}
       >
-        <ArrowForwardIos />
-      </IconButton>
+        <IconButton onClick={handlePrev} sx={arrowSx} aria-label="Diapo précédente">
+          <ArrowBack />
+        </IconButton>
+        <IconButton onClick={handleNext} sx={arrowSx} aria-label="Diapo suivante">
+          <ArrowForward />
+        </IconButton>
+        <Box sx={{ display: 'flex', gap: '0.4rem', ml: '0.75rem' }}>
+          {slides.map((slide, index) => (
+            <Box
+              key={slide.image}
+              onClick={() => setCurrentIndex(index)}
+              sx={{
+                width: { xs: '1.5rem', md: '2.5rem' },
+                height: '4px',
+                cursor: 'pointer',
+                backgroundColor: index === currentIndex ? sixte.pink : 'rgba(243, 240, 233, 0.4)',
+                transition: 'background-color 0.3s ease',
+              }}
+            />
+          ))}
+        </Box>
+      </Box>
     </Box>
   );
 };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Typography } from '@mui/material';
-import palette from '../../themes/palette';
+import { sixte, fonts, rule } from '../../themes/sixte';
+import SectionHeading from '../vitrine/SectionHeading';
 
 const Deroulementjournee = () => {
   // Two different sets of activities
@@ -25,40 +26,39 @@ const Deroulementjournee = () => {
   // Update the logic below to use the same keys ('SPORT' and 'ACTIS')
   const activities = selectedCategory === 'SPORT' ? sportsActivities : actiActivities;
 
+  // Bouton de l'interrupteur SPORT / ACTIS
+  const tabSx = (active) => ({
+    cursor: 'pointer',
+    paddingX: { xs: '1.5rem', md: '2.5rem' },
+    paddingY: '0.7rem',
+    backgroundColor: active ? sixte.ink : 'transparent',
+    color: active ? sixte.cream : sixte.ink,
+    fontFamily: fonts.body,
+    fontWeight: 700,
+    fontSize: '0.95rem',
+    letterSpacing: '0.14em',
+    transition: 'background-color 0.2s ease, color 0.2s ease',
+    '&:hover': {
+      backgroundColor: active ? sixte.ink : sixte.sand,
+    },
+  });
+
+  // Vignette illustrant chaque catégorie : passe en couleur quand la catégorie est active
+  const thumbSx = (active) => ({
+    display: { xs: 'none', sm: 'block' },
+    width: { xs: '64px', md: '88px' },
+    height: { xs: '64px', md: '88px' },
+    objectFit: 'cover',
+    border: rule,
+    filter: active ? 'none' : 'grayscale(1)',
+    opacity: active ? 1 : 0.6,
+    transition: 'filter 0.3s ease, opacity 0.3s ease',
+  });
+
   return (
-    <Box id="deroulement" sx={{ height: 'auto', backgroundColor: '#f8f9fa', padding: { xs: '3rem 1rem', md: '5rem 3rem' } }}>
-      {/* Header Section */}
-      <Box
-        sx={{
-          textAlign: 'center',
-          marginBottom: '4rem',
-        }}
-      >
-        <Typography
-          variant="h2"
-          sx={{
-            fontWeight: '600',
-            marginBottom: '0.5rem',
-            fontSize: { xs: '0.9rem', sm: '1rem' },
-            textTransform: 'uppercase',
-            color: palette.primary.red,
-            letterSpacing: '2px',
-          }}
-        >
-          Déroulement de la journée
-        </Typography>
-        <Typography
-          variant="h2"
-          sx={{
-            fontWeight: 'bold',
-            fontSize: { xs: '2rem', sm: '3rem' },
-            marginBottom: '1rem',
-            color: palette.primary.dark,
-            textTransform: 'uppercase',
-          }}
-        >
-          Quelles activités puis-je faire ?
-        </Typography>
+    <Box id="deroulement" sx={{ backgroundColor: sixte.sand, padding: { xs: '4rem 1.25rem', md: '6rem 3rem' } }}>
+      <Box sx={{ maxWidth: '1100px', margin: '0 auto' }}>
+        <SectionHeading kicker="Déroulement de la journée" title="Quelles activités puis-je faire ?" />
 
         {/* Toggle Section with Images */}
         <Box
@@ -66,9 +66,8 @@ const Deroulementjournee = () => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: { xs: '1rem', md: '3rem' },
-            marginTop: '2rem',
-            flexWrap: 'wrap',
+            gap: { xs: '1rem', md: '2rem' },
+            marginBottom: '3rem',
           }}
         >
           {/* Left Image - Frappe */}
@@ -76,90 +75,17 @@ const Deroulementjournee = () => {
             component="img"
             src="/images/frappe.PNG"
             alt="Sport"
-            sx={{
-              width: { xs: '80px', md: '120px' },
-              height: { xs: '80px', md: '120px' },
-              borderRadius: '20px',
-              objectFit: 'cover',
-              boxShadow: selectedCategory === 'SPORT' 
-                ? '0 15px 40px rgba(255, 107, 107, 0.5)' 
-                : '0 10px 30px rgba(255, 107, 107, 0.3)',
-              border: `3px solid ${palette.primary.red}`,
-              transition: 'all 0.3s ease',
-              transform: selectedCategory === 'SPORT' 
-                ? 'scale(1.15) rotate(-5deg)' 
-                : 'scale(1)',
-              objectPosition: '35% 90%',
-            }}
+            sx={{ ...thumbSx(selectedCategory === 'SPORT'), objectPosition: '35% 90%' }}
           />
 
-          {/* Toggle Buttons with Glassmorphism */}
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              backgroundColor: 'rgba(5, 25, 57, 0.95)',
-              backdropFilter: 'blur(10px)',
-              borderRadius: '25px',
-              padding: '0.5rem',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
-              border: '2px solid rgba(255, 255, 255, 0.1)',
-            }}
-          >
+          <Box sx={{ display: 'flex', border: rule, backgroundColor: sixte.cream }}>
             {/* SPORT Button */}
-            <Box
-              onClick={() => setSelectedCategory('SPORT')}
-              sx={{
-                cursor: 'pointer',
-                borderRadius: '20px',
-                paddingX: '2.5rem',
-                paddingY: '0.8rem',
-                backgroundColor: selectedCategory === 'SPORT' ? palette.primary.red : 'transparent',
-                transition: 'all 0.3s ease',
-                boxShadow: selectedCategory === 'SPORT' ? '0 4px 15px rgba(255, 107, 107, 0.4)' : 'none',
-                '&:hover': {
-                  backgroundColor: selectedCategory === 'SPORT' ? palette.primary.red : 'rgba(255, 107, 107, 0.2)',
-                },
-              }}
-            >
-              <Typography
-                sx={{
-                  color: 'white',
-                  fontWeight: 'bold',
-                  fontSize: '1rem',
-                  letterSpacing: '1px',
-                }}
-              >
-                SPORT
-              </Typography>
+            <Box onClick={() => setSelectedCategory('SPORT')} sx={tabSx(selectedCategory === 'SPORT')}>
+              SPORT
             </Box>
-
             {/* ACTIS Button */}
-            <Box
-              onClick={() => setSelectedCategory('ACTIS')}
-              sx={{
-                cursor: 'pointer',
-                borderRadius: '20px',
-                paddingX: '2.5rem',
-                paddingY: '0.8rem',
-                backgroundColor: selectedCategory === 'ACTIS' ? palette.primary.red : 'transparent',
-                transition: 'all 0.3s ease',
-                boxShadow: selectedCategory === 'ACTIS' ? '0 4px 15px rgba(255, 107, 107, 0.4)' : 'none',
-                '&:hover': {
-                  backgroundColor: selectedCategory === 'ACTIS' ? palette.primary.red : 'rgba(255, 107, 107, 0.2)',
-                },
-              }}
-            >
-              <Typography
-                sx={{
-                  color: 'white',
-                  fontWeight: 'bold',
-                  fontSize: '1rem',
-                  letterSpacing: '1px',
-                }}
-              >
-                ACTIS
-              </Typography>
+            <Box onClick={() => setSelectedCategory('ACTIS')} sx={{ ...tabSx(selectedCategory === 'ACTIS'), borderLeft: rule }}>
+              ACTIS
             </Box>
           </Box>
 
@@ -168,98 +94,57 @@ const Deroulementjournee = () => {
             component="img"
             src="/images/redbull.PNG"
             alt="Activités"
-            sx={{
-              width: { xs: '80px', md: '120px' },
-              height: { xs: '80px', md: '120px' },
-              borderRadius: '20px',
-              objectFit: 'cover',
-              boxShadow: selectedCategory === 'ACTIS' 
-                ? '0 15px 40px rgba(255, 107, 107, 0.5)' 
-                : '0 10px 30px rgba(255, 107, 107, 0.3)',
-              border: `3px solid ${palette.primary.red}`,
-              transition: 'all 0.3s ease',
-              transform: selectedCategory === 'ACTIS' 
-                ? 'scale(1.15) rotate(5deg)' 
-                : 'scale(1)',
-            }}
+            sx={thumbSx(selectedCategory === 'ACTIS')}
           />
         </Box>
-      </Box>
 
-      {/* Activities Cards with Modern Design */}
-      <Box 
-        sx={{ 
-          display: 'flex', 
-          flexDirection: { xs: 'column', sm: 'column', md: 'column', lg: 'row' }, 
-          alignItems: 'stretch',
-          justifyContent: 'center', 
-          gap: '2rem',
-          maxWidth: '1400px',
-          margin: '0 auto',
-        }}
-      >
-        {activities.map((activity, index) => (
-          <Box
-            key={index}
-            sx={{
-              backgroundColor: 'white',
-              borderRadius: '20px',
-              padding: '2.5rem 2rem',
-              textAlign: 'center',
-              flex: 1,
-              minWidth: '250px',
-              boxShadow: '0 10px 40px rgba(0, 0, 0, 0.08)',
-              transition: 'all 0.3s ease',
-              border: '2px solid transparent',
-              position: 'relative',
-              overflow: 'hidden',
-              '&::before': {
-                content: '""',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '4px',
-                background: `linear-gradient(90deg, ${palette.primary.red} 0%, transparent 100%)`,
-                transform: 'scaleX(0)',
-                transformOrigin: 'left',
-                transition: 'transform 0.3s ease',
-              },
-              '&:hover': {
-                transform: 'translateY(-10px)',
-                boxShadow: '0 20px 60px rgba(255, 107, 107, 0.2)',
-                border: `2px solid ${palette.primary.red}`,
-              },
-              '&:hover::before': {
-                transform: 'scaleX(1)',
-              },
-            }}
-          >
-            <Typography
-              variant="body1"
+        {/* Programme : une ligne par activité, horaire à gauche et activité à droite */}
+        <Box key={selectedCategory} sx={{ borderTop: rule }}>
+          {activities.map((activity, index) => (
+            <Box
+              key={index}
               sx={{
-                fontWeight: 'bold',
-                marginBottom: '1rem',
-                fontSize: '1.1rem',
-                color: palette.secondary.main,
-                letterSpacing: '0.5px',
+                display: 'flex',
+                flexDirection: { xs: 'column', sm: 'row' },
+                alignItems: { xs: 'flex-start', sm: 'baseline' },
+                gap: { xs: '0.25rem', sm: '2rem' },
+                padding: { xs: '1.25rem 0', md: '1.5rem 0.5rem' },
+                borderBottom: rule,
+                // Les lignes apparaissent l'une après l'autre quand on change de catégorie
+                animation: `rowIn 0.4s ease-out ${index * 0.06}s backwards`,
+                '@keyframes rowIn': {
+                  '0%': { opacity: 0, transform: 'translateX(-12px)' },
+                  '100%': { opacity: 1, transform: 'translateX(0)' },
+                },
               }}
             >
-              {activity.time}
-            </Typography>
-            <Typography
-              variant="h5"
-              sx={{
-                fontWeight: 'bold',
-                color: palette.primary.red,
-                fontSize: { xs: '1.2rem', md: '1.3rem' },
-                lineHeight: 1.3,
-              }}
-            >
-              {activity.title}
-            </Typography>
-          </Box>
-        ))}
+              <Typography
+                sx={{
+                  fontFamily: fonts.display,
+                  fontWeight: 800,
+                  fontSize: { xs: '1.3rem', md: '1.6rem' },
+                  color: sixte.blue,
+                  minWidth: { sm: '13rem' },
+                  letterSpacing: '0.02em',
+                }}
+              >
+                {activity.time}
+              </Typography>
+              <Typography
+                variant="h5"
+                sx={{
+                  fontWeight: 900,
+                  color: sixte.ink,
+                  fontSize: { xs: '1.7rem', md: '2.2rem' },
+                  lineHeight: 1,
+                  textTransform: 'uppercase',
+                }}
+              >
+                {activity.title}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
       </Box>
     </Box>
   );

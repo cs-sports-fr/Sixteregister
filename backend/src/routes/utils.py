@@ -26,6 +26,22 @@ from infra.mailgun.mailgun import MailgunClient
 
 prisma = getPrisma()
 
+
+async def is_registration_open() -> bool:
+    """Lit l'interrupteur « Inscription ouverte » de la table GeneralConfig.
+    S'il n'y a pas encore de configuration en base, on considère les inscriptions fermées."""
+    config = await prisma.generalconfig.find_first()
+    return bool(config and config.isRegistrationOpen)
+
+
+async def ensure_registration_open() -> None:
+    """Refuse la requête (erreur 403) si les inscriptions sont fermées."""
+    if not await is_registration_open():
+        raise HTTPException(
+            status_code=403,
+            detail="Les inscriptions sont fermées",
+        )
+
 mailgun_client = MailgunClient()
 email_client = EmailClient()
 

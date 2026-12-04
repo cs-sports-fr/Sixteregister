@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import * as yup from 'yup';
 import { ApiTossNotConnected } from "../service/axios";
 import palette from "../themes/palette";
+import RegistrationClosed from "./RegistrationClosed";
 
 const Register = () => {
     const isDarkMode = true;
@@ -22,6 +23,8 @@ const Register = () => {
         checkbox: false,
     });
     const [errors, setErrors] = useState({});
+    // null = on ne sait pas encore ; true / false = réponse du back (interrupteur « Inscription ouverte »)
+    const [registrationOpen, setRegistrationOpen] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const validationSchema = yup.object().shape({
@@ -70,8 +73,10 @@ const Register = () => {
                 navigate('/');
             }).catch((error) => {
                 console.log('Error', error);
-                if (error.response.data.detail === "User with this email already exists") {
+                if (error.response?.data?.detail === "User with this email already exists") {
                     showSnackbar('Un compte avec cet email existe déjà', 2000, 'error');
+                } else if (error.response?.data?.detail === "Les inscriptions sont fermées") {
+                    showSnackbar('Les inscriptions sont fermées', 3000, 'error');
                 } else {
                     showSnackbar('Erreur lors de l\'inscription', 1500, 'error');
                 }
@@ -111,7 +116,21 @@ const Register = () => {
 
     useEffect(() => {
         fetchData();
+        // Demande au back si les inscriptions sont ouvertes.
+        // Si l'API ne répond pas, on affiche le formulaire : le back refusera de toute façon l'inscription si elle est fermée.
+        ApiTossNotConnected.get('/signup/status')
+            .then((response) => setRegistrationOpen(response.data.isRegistrationOpen))
+            .catch(() => setRegistrationOpen(true));
     }, []);
+
+    // Pendant la vérification, on n'affiche rien (évite de montrer le formulaire une fraction de seconde)
+    if (registrationOpen === null) {
+        return null;
+    }
+
+    if (registrationOpen === false) {
+        return <RegistrationClosed />;
+    }
 
     return (
         <LayoutAuthenticated isDarkMode={isDarkMode}>

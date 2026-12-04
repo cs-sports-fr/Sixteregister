@@ -1,45 +1,69 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Box, 
-  Typography, 
-  Button, 
-  IconButton, 
-  Drawer, 
-  List, 
-  ListItem, 
-  ListItemButton, 
-  ListItemText 
+import {
+  Box,
+  Typography,
+  Button,
+  IconButton,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText
 } from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import { sixte, fonts } from '../../themes/sixte';
 
 const styles = {
+  // Lien du menu : un trait rose se dessine de gauche à droite au survol
   title: {
-    color: 'white',
-    fontSize: '1rem',
-    fontWeight: '500',
+    color: sixte.cream,
+    fontFamily: fonts.body,
+    fontSize: '0.9rem',
+    fontWeight: 700,
     textTransform: 'uppercase',
+    letterSpacing: '0.12em',
     cursor: 'pointer',
     textDecoration: 'none',
     position: 'relative',
-    padding: '0.5rem 0',
-    transition: 'color 0.3s ease',
-    "&:hover": {
-      color: 'primary.red',
-    },
+    padding: '0.4rem 0',
     "&::after": {
       content: '""',
       position: 'absolute',
       bottom: 0,
       left: 0,
-      width: '0%',
-      height: '2px',
-      backgroundColor: 'primary.red',
-      transition: 'width 0.3s ease',
+      width: '100%',
+      height: '3px',
+      backgroundColor: sixte.pink,
+      transform: 'scaleX(0)',
+      transformOrigin: 'left',
+      transition: 'transform 0.25s ease',
     },
     "&:hover::after": {
-      width: '100%',
+      transform: 'scaleX(1)',
     },
+  },
+  // Boutons de la barre : coins droits, texte en capitales
+  button: {
+    width: 'auto',
+    height: 'auto',
+    fontFamily: fonts.body,
+    fontWeight: 700,
+    borderRadius: '2px',
+    padding: '0.55rem 1.3rem',
+    textTransform: 'uppercase',
+    fontSize: '0.85rem',
+    letterSpacing: '0.1em',
+    boxShadow: 'none',
+    transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+  },
+  drawerItem: {
+    fontFamily: fonts.display,
+    fontWeight: 900,
+    fontSize: '2.2rem',
+    textTransform: 'uppercase',
+    color: sixte.ink,
+    lineHeight: 1.1,
   },
 };
 
@@ -84,16 +108,12 @@ const NavbarVitrine = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: scrolled 
-          ? { xs: '0.55rem 1rem', md: '0.6rem 3rem' }
-          : { xs: '1.5rem 1rem', md: '2rem 3rem' },
-        backgroundColor: "rgba(5, 25, 57, 0.95)",
-        backdropFilter: 'blur(10px)',
-        boxShadow: scrolled 
-          ? '0 4px 20px rgba(0, 0, 0, 0.3)'
-          : '0 2px 10px rgba(0, 0, 0, 0.1)',
-        transition: 'all 0.3s ease',
-        borderBottom: scrolled ? 'none' : '1px solid rgba(255, 255, 255, 0.79)',
+        padding: scrolled
+          ? { xs: '0.4rem 1rem', md: '0.4rem 3rem' }
+          : { xs: '0.8rem 1rem', md: '1rem 3rem' },
+        backgroundColor: sixte.blue,
+        borderBottom: `4px solid ${sixte.pink}`,
+        transition: 'padding 0.25s ease',
       }}
     >
       {/* Logo */}
@@ -102,21 +122,21 @@ const NavbarVitrine = () => {
           <img
             src="/images/logo_sixte252.PNG"
             alt="Logo"
-            width={scrolled ? 45 : 70}
-            height={scrolled ? 50 : 90}
-            style={{ 
+            width={scrolled ? 45 : 62}
+            height={scrolled ? 50 : 70}
+            style={{
               display: 'block',
-              transition: 'width 0.3s ease, height 0.3s ease'
+              transition: 'width 0.25s ease, height 0.25s ease'
             }}
           />
         </a>
       </Box>
 
-      {/* Center Section: Links (Visible on md and up) */}
+      {/* Center Section: Links (Visible on lg and up) */}
       <Box
         sx={{
           display: { xs:'none',sm: 'none', md: 'none',lg:'flex' }, // Hidden on small screens
-          gap: '2rem',
+          gap: '2.5rem',
           flexGrow: 1,
           justifyContent: 'center',
         }}
@@ -133,33 +153,25 @@ const NavbarVitrine = () => {
         ))}
       </Box>
 
-      {/* Buttons (Visible on md and up) */}
+      {/* Buttons (Visible on lg and up) */}
       <Box
         sx={{
           display: {xs:'none',sm: 'none', md: 'none',lg:'flex' },
-          gap: '1rem',
+          gap: '0.75rem',
         }}
       >
         <Button
           variant="outlined"
           href='/login'
           sx={{
-            borderColor: 'white',
+            ...styles.button,
+            border: `2px solid ${sixte.cream}`,
             backgroundColor: 'transparent',
-            color: 'white',
-            width: '11rem',
-            fontWeight: 'bold',
-            borderRadius: '25px',
-            padding: '0.6rem 1.5rem',
-            textTransform: 'uppercase',
-            fontSize: '0.9rem',
-            letterSpacing: '0.5px',
-            transition: 'all 0.3s ease',
+            color: sixte.cream,
             ":hover": {
-              backgroundColor: 'white',
-              color: 'primary.dark',
-              borderColor: 'white',
-              transform: 'translateY(-2px)',
+              backgroundColor: sixte.cream,
+              color: sixte.blue,
+              border: `2px solid ${sixte.cream}`,
             },
           }}
         >
@@ -169,24 +181,13 @@ const NavbarVitrine = () => {
           variant="outlined"
           href='/register'
           sx={{
-            borderColor: 'primary.white',
-            backgroundColor: 'primary.red',
-            color: 'white',
-            width: '9rem',
-            fontWeight: 'bold',
-            borderRadius: '25px',
-            padding: '0.6rem 1.5rem',
-            textTransform: 'uppercase',
-            fontSize: '0.9rem',
-            letterSpacing: '0.5px',
-            boxShadow: '0 4px 15px rgba(255, 107, 107, 0.3)',
-            transition: 'all 0.3s ease',
+            ...styles.button,
+            border: `2px solid ${sixte.pink}`,
+            backgroundColor: sixte.pink,
+            color: sixte.white,
             ":hover": {
-              backgroundColor: 'white',
-              color: 'primary.red',
-              borderColor: 'primary.red',
-              boxShadow: '0 6px 20px rgba(255, 107, 107, 0.4)',
-              transform: 'translateY(-2px)',
+              backgroundColor: sixte.pinkDeep,
+              border: `2px solid ${sixte.pinkDeep}`,
             },
           }}
         >
@@ -194,17 +195,18 @@ const NavbarVitrine = () => {
         </Button>
       </Box>
 
-      {/* Hamburger Icon (Visible on xs and sm) */}
+      {/* Hamburger Icon (Visible below lg) */}
       <Box
         sx={{
-          display: { xs: 'flex', md: 'flex',lg:'none' }, // Hidden on md and up
+          display: { xs: 'flex', md: 'flex',lg:'none' }, // Hidden on lg and up
           alignItems: 'center',
         }}
       >
         <IconButton
           onClick={toggleDrawer(true)}
+          aria-label="Ouvrir le menu"
         >
-          <MenuIcon sx={{ color: 'white',fontSize:'3rem' }}/>
+          <MenuIcon sx={{ color: sixte.cream, fontSize:'2.5rem' }}/>
         </IconButton>
       </Box>
 
@@ -213,9 +215,10 @@ const NavbarVitrine = () => {
         anchor='right'
         open={drawerOpen}
         onClose={toggleDrawer(false)}
+        PaperProps={{ sx: { backgroundColor: sixte.cream, borderLeft: `6px solid ${sixte.pink}` } }}
       >
         <Box
-          sx={{ width: 400}}
+          sx={{ width: { xs: '85vw', sm: 400 } }}
           role="presentation"
           onClick={toggleDrawer(false)}
           onKeyDown={toggleDrawer(false)}
@@ -227,44 +230,40 @@ const NavbarVitrine = () => {
               padding: '1rem',
             }}
           >
-            <IconButton onClick={toggleDrawer(false)}>
-              <CloseIcon />
+            <IconButton onClick={toggleDrawer(false)} aria-label="Fermer le menu">
+              <CloseIcon sx={{ color: sixte.ink, fontSize: '2rem' }} />
             </IconButton>
           </Box>
-          <List>
+          <List sx={{ px: '1rem' }}>
             {navigation.map((link) => (
-              <ListItem key={link.label} disablePadding>
+              <ListItem key={link.label} disablePadding sx={{ borderBottom: `2px solid ${sixte.ink}` }}>
                 <ListItemButton
                   component="a"
                   href={link.href}
-                  sx={{
-                    textAlign: 'left',
-                  }}
+                  sx={{ py: '1rem', '&:hover': { backgroundColor: sixte.sand } }}
                 >
-                  <ListItemText 
+                  <ListItemText
                     primary={
-                      <Typography sx={{ fontWeight: 'bold',fontSize:'2rem',textAlign:'center' }}>
+                      <Typography sx={styles.drawerItem}>
                         {link.label}
                       </Typography>
-                    } 
+                    }
                   />
                 </ListItemButton>
               </ListItem>
             ))}
-            <ListItem disablePadding>
+            <ListItem disablePadding sx={{ borderBottom: `2px solid ${sixte.ink}` }}>
               <ListItemButton
                 component="a"
                 href='/login'
-                sx={{
-                  textAlign: 'left',
-                }}
+                sx={{ py: '1rem', '&:hover': { backgroundColor: sixte.sand } }}
               >
-                <ListItemText 
+                <ListItemText
                   primary={
-                    <Typography sx={{ fontWeight: 'bold',fontSize:'2rem',textAlign:'center' }}>
+                    <Typography sx={{ ...styles.drawerItem, color: sixte.blue }}>
                       Se connecter
                     </Typography>
-                  } 
+                  }
                 />
               </ListItemButton>
             </ListItem>
@@ -272,16 +271,14 @@ const NavbarVitrine = () => {
               <ListItemButton
                 component="a"
                 href='/register'
-                sx={{
-                  textAlign: 'left',
-                }}
+                sx={{ py: '1rem', mt: '1rem', backgroundColor: sixte.pink, '&:hover': { backgroundColor: sixte.pinkDeep } }}
               >
-                <ListItemText 
+                <ListItemText
                   primary={
-                    <Typography sx={{ fontWeight: 'bold',fontSize:'2rem',textAlign:'center' }}>
+                    <Typography sx={{ ...styles.drawerItem, color: sixte.white }}>
                       S'inscrire
                     </Typography>
-                  } 
+                  }
                 />
               </ListItemButton>
             </ListItem>

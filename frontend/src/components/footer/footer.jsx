@@ -1,151 +1,114 @@
-import { Box, Typography, Link, Grid, useTheme, useMediaQuery } from '@mui/material';
-import { blue, green, red } from "@mui/material/colors";
-import palette from "../../themes/palette";
+import { Box, Typography, Link } from '@mui/material';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
+import { sixte, fonts } from '../../themes/sixte';
 
-const Footer = ({ navigation }) => {
-    const isDarkMode = true;
-    const theme = useTheme();
-    return (
-        <>
-                <Grid container sx={{display: 'flex',width: '100%', backgroundColor: 'secondary.dark'}}>
-                    <Grid item xs={12} md={9} sx={{
-                        display : "flex",
-                        lignItems: 'center',
-                        justifyContent:'space-between',
-                        gap:'1rem',
-                        color:'white',
-                        backgroundColor:'secondary.dark',
-                    }}
-                    >
-                        <Grid container sx={{backgroundColor:'secondary.dark',py:'1rem'}} >
-                            <Grid item sx={{ marginLeft: '2rem',display:'flex',flexDirection:'column',gap:'1rem',backgroundColor:'secondary.dark'}}>
-                                <Box>
-                                    <Typography variant='h5' sx={{fontWeight:'bold',mb:'1rem'}}>NOUS CONTACTER</Typography>   
-                                    <Box color="inherit" underline="none" sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' } }}>3, rue Joliot-Curie,<br/>
-                                    Gif-sur-Yvette, 91190</Box>
-                                    <Box color="inherit" underline="none" sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' } }}>
-                                    laure.desurydaspremont@student-cs.fr
-                                    mathurin.le-brun@student-cs.fr
-                                    </Box>
-                                </Box>
-                                <Box sx={{display:'flex',flexDirection:'rox',gap:'1rem'}}>
-                                    <Box sx={{  border:'2px white solid ',
-                                        borderRadius:'100%',
-                                        width:'3.5rem',
-                                        height:'3.5rem',
-                                        display: 'flex',
-                                        justifyContent: 'center',  
-                                        alignItems: 'center',
-                                        backgroundColor: 'primary.red'     
-                                    }}>
-                                        <Link href="https://www.instagram.com/bds_centralesupelec/?hl=fr" > 
-                                        <InstagramIcon sx={{ fontSize: { sm: '2rem', xs: '1rem' } ,color:'white','&:hover':{opacity:'0.7'}}} />
-                                        </Link>
-                                    </Box>
-                                    <Box sx={{
-                                        border:'2px white solid ',
-                                        borderRadius:'100%',
-                                        width:'3.5rem',
-                                        height:'3.5rem',
-                                        display: 'flex',
-                                        justifyContent: 'center', 
-                                        alignItems: 'center',
-                                        backgroundColor: 'primary.red' 
-                                            
-                                    }}
-                                    >
-                                        <Link href="https://www.facebook.com/CentraleSupelecSports/?locale=fr_FR" style={{}}> 
-                                            <FacebookIcon sx={{ fontSize: { sm: '2rem', xs: '1rem' }, color:'white', '&:hover':{opacity:'0.7'} }} />
-                                        </Link>
-                                    </Box>
-                                </Box>
-                            </Grid>
-                        </Grid>
-                        <Grid container  sx={{display:{xs:'none',sm:'none',md:'block'},backgroundColor:'secondary.dark',py:'1rem'}}
-                        >
-                            <Grid item sx={{backgroundColor:'secondary.dark',color:"grey.400"}}>
-                                <Typography variant='h5' sx={{fontWeight:'bold',mb:'1rem'}}>LIENS</Typography>   
-                                <Link href="/resultats" color="inherit" underline="none" sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' } }}> Résultats</Link>
-                                <Link href="/galerie" color="inherit" underline="none" sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' } }}> Galerie photo </Link>
-                                <Link href="/partenaires" color="inherit" underline="none" sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' } }}>Nos partenaires</Link>
-                                <Link href="/infos" color="inherit" underline="none" sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' } }}> Infos</Link>
-                            </Grid>
-                        </Grid>
-                        <Grid container  sx={{display:{xs:'none',sm:'none',md:'block'},backgroundColor:'secondary.dark',py:'1rem'}} >
-
-                            <Grid item sx={{backgroundColor:'secondary.dark',color:"grey.400"}}>
-                            <Typography variant='h5' sx={{fontWeight:'bold',mb:'1rem'}}>NAVIGATION RAPIDE</Typography>   
-                            <Link 
-                                href="/#deroulement" 
-                                color="inherit" 
-                                underline="none" 
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    const element = document.getElementById('deroulement');
-                                    if (element) {
-                                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                    } else {
-                                        window.location.href = '/#deroulement';
-                                    }
-                                }}
-                                sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' }, cursor: 'pointer' }}
-                            > 
-                                Planning 
-                            </Link>
-                            <Link 
-                                href="/#sixtemen" 
-                                color="inherit" 
-                                underline="none"
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    const element = document.getElementById('sixtemen');
-                                    if (element) {
-                                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                    } else {
-                                        window.location.href = '/#sixtemen';
-                                    }
-                                }}
-                                sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' }, cursor: 'pointer' }}
-                            >
-                                L&apos;équipe
-                            </Link>
-                            <Link 
-                                href="/#video" 
-                                color="inherit" 
-                                underline="none"
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    const element = document.getElementById('video');
-                                    if (element) {
-                                        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                                    } else {
-                                        window.location.href = '/#video';
-                                    }
-                                }}
-                                sx={{ display: 'block',marginBottom: theme.spacing(1), fontSize: { sm: '1rem', xs: '0.6rem' }, cursor: 'pointer' }}
-                            > 
-                                Le récap 2025
-                            </Link>
-                            </Grid> 
-                        </Grid>
-                    </Grid> 
-                    <Grid item xs={12} md={3} sx={{
-                        backgroundColor: 'primary.red',
-                        display: {xs:'none',md:'flex'},
-                        justifyContent: 'center',
-                        alignItems: 'center',                        
-                    }}
-                    >
-                        <img src="../images/Logo_BDS_Blanc.png" alt="logo bds" style={{ width: '40%', maxWidth: '100%' }}
-                         />
-                    </Grid>
-                </Grid>  
-        </>
-    )
+// Fait défiler doucement jusqu'à une section de l'accueil ; depuis une autre page, y renvoie.
+const scrollToSection = (id) => (e) => {
+    e.preventDefault();
+    const element = document.getElementById(id);
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+        window.location.href = `/#${id}`;
+    }
 };
 
+const headingSx = {
+    fontFamily: fonts.display,
+    fontWeight: 900,
+    fontSize: '1.6rem',
+    color: sixte.cream,
+    mb: '1rem',
+    textTransform: 'uppercase',
+};
+
+const linkSx = {
+    display: 'block',
+    width: 'fit-content',
+    mb: '0.5rem',
+    fontSize: '1rem',
+    color: 'rgba(243, 240, 233, 0.75)',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    transition: 'color 0.2s ease',
+    '&:hover': { color: sixte.pink },
+};
+
+const socialSx = {
+    width: '2.75rem',
+    height: '2.75rem',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    border: `2px solid ${sixte.cream}`,
+    color: sixte.cream,
+    transition: 'background-color 0.2s ease, border-color 0.2s ease',
+    '&:hover': { backgroundColor: sixte.pink, borderColor: sixte.pink },
+};
+
+const Footer = () => {
+    return (
+        <Box component="footer" sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, backgroundColor: sixte.ink, color: sixte.cream }}>
+            <Box
+                sx={{
+                    flex: 3,
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' },
+                    gap: { xs: '2rem', md: '3rem' },
+                    padding: { xs: '3rem 1.25rem', md: '4rem 3rem' },
+                }}
+            >
+                <Box>
+                    <Typography sx={headingSx}>NOUS CONTACTER</Typography>
+                    <Typography sx={{ color: 'rgba(243, 240, 233, 0.75)', mb: '0.75rem', lineHeight: 1.6 }}>
+                        3, rue Joliot-Curie,<br/>
+                        Gif-sur-Yvette, 91190
+                    </Typography>
+                    <Link href="mailto:felicie.tripard@student-cs.fr" sx={{ ...linkSx, wordBreak: 'break-all' }}>felicie.tripard@student-cs.fr</Link>
+                    <Link href="mailto:octave.desurmont@student-cs.fr" sx={{ ...linkSx, wordBreak: 'break-all' }}>octave.desurmont@student-cs.fr</Link>
+                    <Box sx={{ display: 'flex', gap: '0.75rem', mt: '1.25rem' }}>
+                        <Link href="https://www.instagram.com/bds_centralesupelec/?hl=fr" sx={socialSx} aria-label="Instagram du BDS">
+                            <InstagramIcon />
+                        </Link>
+                        <Link href="https://www.facebook.com/CentraleSupelecSports/?locale=fr_FR" sx={socialSx} aria-label="Facebook du BDS">
+                            <FacebookIcon />
+                        </Link>
+                    </Box>
+                </Box>
+
+                <Box>
+                    <Typography sx={headingSx}>LIENS</Typography>
+                    <Link href="/resultats" sx={linkSx}>Résultats</Link>
+                    <Link href="/galerie" sx={linkSx}>Galerie photo</Link>
+                    <Link href="/partenaires" sx={linkSx}>Nos partenaires</Link>
+                    <Link href="/infos" sx={linkSx}>Infos</Link>
+                </Box>
+
+                <Box>
+                    <Typography sx={headingSx}>NAVIGATION RAPIDE</Typography>
+                    <Link href="/#deroulement" onClick={scrollToSection('deroulement')} sx={linkSx}>Planning</Link>
+                    <Link href="/#sixtemen" onClick={scrollToSection('sixtemen')} sx={linkSx}>L&apos;équipe</Link>
+                    <Link href="/#video" onClick={scrollToSection('video')} sx={linkSx}>Le récap 2025</Link>
+                </Box>
+            </Box>
+
+            {/* Logo du BDS sur fond rose */}
+            <Box
+                sx={{
+                    flex: 1,
+                    backgroundColor: sixte.pink,
+                    display: { xs: 'none', md: 'flex' },
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    padding: '2rem',
+                }}
+            >
+                <img src="/images/Logo_BDS_Blanc.png" alt="logo bds" style={{ width: '55%', maxWidth: '100%' }} />
+            </Box>
+        </Box>
+    )
+};
 
 
 export default Footer
