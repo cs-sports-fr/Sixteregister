@@ -1,13 +1,18 @@
-prisma
-gunicorn
-fastapi
-uvicorn
-python-dotenv
-python-jose
-passlib
-python-multipart
-bcrypt == 4.0.1
-requests
-boto3
-botocore
-convertapi
+# Versions figées : sans version, chaque build installe la dernière version publiée,
+# ce qui peut casser le back du jour au lendemain (ex. fastapi 0.165.1 + opentelemetry 1.46.0).
+# Pour mettre à jour une bibliothèque : changer sa version ici, reconstruire et tester en local.
+prisma==0.15.0
+gunicorn==27.0.1
+fastapi==0.165.0
+uvicorn==0.55.0
+python-dotenv==1.2.4
+python-jose==3.5.0
+passlib==1.9.5
+python-multipart==0.0.34
+bcrypt==4.0.1
+requests==2.34.2
+boto3==1.44.17
+botocore==1.44.17
+convertapi==2.0.1
+# Dépendance indirecte de fastapi, figée car la version 1.46.0 est incompatible
+opentelemetry-api==1.45.3
