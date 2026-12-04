@@ -7,7 +7,7 @@ const ScrollingImages = () => {
   const slides = [
     {
       image: '/images/equipe_etoile.jpg',
-      title: 'Samedi 7 Février 2026',
+      title: 'Samedi 6 Février 2027',
       subtitle: 'TOURNOI DE FOOTBALL À 7',
     },
     {
@@ -23,7 +23,7 @@ const ScrollingImages = () => {
     {
       image: '/images/coupe.jpg',
       title: 'Des souvenirs inoubliables',
-      subtitle: 'REJOIGNEZ L\'AVENTURE DU SIXTE 2026',
+      subtitle: 'REJOIGNEZ L\'AVENTURE DU SIXTE 2027',
     },
   ];
 
@@ -151,7 +151,7 @@ const ScrollingImages = () => {
               letterSpacing: '2px',
             }}
           >
-            15 DÉCEMBRE 2025
+            14 DÉCEMBRE 2026
           </Typography>
         </Box>
       </Box>

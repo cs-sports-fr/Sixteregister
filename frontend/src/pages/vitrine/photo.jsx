@@ -181,7 +181,7 @@ const Photo = () => {
 
                     <Box
                         component="a"
-                        href="https://galerie.pics/galerie/sixte-2023-2024"
+                        href="https://galerie.pics/galerie/sixte-2026"
                         target="_blank"
                         rel="noopener noreferrer"
                         sx={{

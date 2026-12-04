@@ -10,7 +10,7 @@ const cardData = [
     {
         icon: <Group sx={{ fontSize: { md: '6rem', lg: '9rem' }, color: palette.primary.red, marginBottom: '1rem' }} />,
         title: 'DES ÉQUIPES DE TOUTE LA FRANCE',
-        text: '32 équipes masculines et 16 équipes féminines !',
+        text: '32 équipes masculines et 12 équipes féminines !',
     },
     {
         icon: <DirectionsRunIcon sx={{ fontSize: { md: '6rem', lg: '9rem' }, color: palette.primary.red, marginBottom: '1rem' }} />,
@@ -222,7 +222,7 @@ const IconsInscription = () => {
                                 letterSpacing: '2px',
                             }}
                         >
-                            15 DÉCEMBRE 2025
+                            14 DÉCEMBRE 2026
                         </Typography>
                     </Box>
                 </Box>

@@ -55,7 +55,7 @@ const PersonCard = ({ name, role, imageSrc, mail }) => {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
-          objectPosition: name === 'Laure De Sury D\'Aspremont' ? 'center 20%' : 'center 40%',
+          objectPosition: name === 'Felicie Tripard' ? 'center 20%' : 'center 40%',
           transition: 'transform 0.3s ease',
         }}
       />
@@ -146,16 +146,16 @@ const PersonCard = ({ name, role, imageSrc, mail }) => {
 const Sixtemen = () => {
   const people = [
     {
-      name: 'Mathurin Le Brun',
+      name: 'Octave Desurmont',
       role: 'Sixteman',
       imageSrc: '/images/photo_matutu.jpg',
-      mail: 'mathurin.le-brun@student-cs.fr' 
+      mail: 'octave.desurmont@student-cs.fr' 
     },
     {
-      name: 'Laure De Sury D\'Aspremont',
+      name: 'Felicie Tripard',
       role: 'Sixtewoman',
       imageSrc: '/images/photo_laure.jpg',
-      mail: 'laure.desurydaspremont@student-cs.fr' 
+      mail: 'felicie.tripard@student-cs.fr' 
     },
 
   ];

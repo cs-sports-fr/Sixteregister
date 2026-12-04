@@ -79,7 +79,7 @@ const FaqPractical = () => {
                             lineHeight: 1.8,
                         }}
                     >
-                        Le Tournoi se déroule sur toute la journée avec 32 équipes pour les hommes et 16 pour les femmes. Le matin se jouera la phase de poule, et l&apos;après-midi auront lieu la phase finale et le tournoi de consolantes.
+                        Le Tournoi se déroule sur toute la journée avec 32 équipes pour les hommes et 12 pour les femmes. Le matin se jouera la phase de poule, et l&apos;après-midi auront lieu la phase finale et le tournoi de consolantes.
                         Entre-temps, vous aurez l&apos;occasion de reprendre des forces avec un repas chaud de qualité.
                         L&apos;après-midi, vous aurez aussi la possibilité d&apos;une visite exceptionnelle du musée des Bleus,
                         prendre des photos devant la coupe du monde...
@@ -244,7 +244,7 @@ const FaqPractical = () => {
                     >
                         Envoie un mail à{" "}
                         <Link
-                            href="mailto:mathurin.le-brun@student-cs.fr"
+                            href="mailto:octave.desurmont@student-cs.fr"
                             sx={{ 
                                 textDecoration: 'none',
                                 color: palette.primary.red,
@@ -252,11 +252,11 @@ const FaqPractical = () => {
                                 '&:hover': { textDecoration: 'underline' }
                             }}
                         >
-                            mathurin.le-brun@student-cs.fr
+                            octave.desurmont@student-cs.fr
                         </Link>
                         {" "}ou{" "}
                         <Link
-                            href="mailto:laure.desurydaspremont@student-cs.fr"
+                            href="mailto:felicie.tripard@student-cs.fr"
                             sx={{ 
                                 textDecoration: 'none',
                                 color: palette.primary.red,
@@ -264,7 +264,7 @@ const FaqPractical = () => {
                                 '&:hover': { textDecoration: 'underline' }
                             }}
                         >
-                            laure.desurydaspremont@student-cs.fr
+                            felicie.tripard@student-cs.fr
                         </Link>
                     </Typography>
                 </Box>

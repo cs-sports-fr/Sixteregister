@@ -13,7 +13,7 @@ const Statistics = ({ }) => {
     const stats = [
         { icon: <StarRoundedIcon sx={{ fontSize: '3rem' }} />, label: 'ÉDITION', value: '30' },
         { icon: <GroupsRoundedIcon sx={{ fontSize: '3rem' }} />, label: 'NOTRE EFFECTIF', value: '42' },
-        { icon: <CheckRoundedIcon sx={{ fontSize: '3rem' }} />, label: 'ÉQUIPES AYANT PARTICIPÉ', value: '946' },
+        { icon: <CheckRoundedIcon sx={{ fontSize: '3rem' }} />, label: 'ÉQUIPES AYANT PARTICIPÉ', value: '994' },
         { icon: <EmojiEventsRoundedIcon sx={{ fontSize: '3rem' }} />, label: 'PARTICIPANTS', value: '450' },
     ];
 
