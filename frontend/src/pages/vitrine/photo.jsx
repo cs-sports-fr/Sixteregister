@@ -1,7 +1,8 @@
 import { Box, Typography } from "@mui/material";
 import LayoutUnauthenticated from "../../components/layouts/LayoutUnauthenticated";
 import Footer from "../../components/footer/footer";
-import palette from "../../themes/palette";
+import { sixte, fonts, rule } from "../../themes/sixte";
+import SectionHeading, { Accent } from "../../components/vitrine/SectionHeading";
 
 const Photo = () => {
     const isDarkMode = false;
@@ -20,230 +21,136 @@ const Photo = () => {
 
     return (
         <LayoutUnauthenticated isDarkMode={isDarkMode}>
-            <Box sx={{ backgroundColor: 'white', minHeight: '100vh' }}>
-                {/* Header Section */}
-                <Box 
-                    sx={{
-                        paddingTop: { xs: '8rem', md: '12rem' },
-                        paddingBottom: { xs: '2rem', md: '4rem' },
-                        paddingX: { xs: '1.5rem', md: '3rem' },
-                        textAlign: 'center',
-                        backgroundColor: 'white',
-                    }}
-                >
-                    <Typography
-                        variant="h2"
-                        sx={{
-                            fontWeight: '600',
-                            marginBottom: '0.5rem',
-                            fontSize: { xs: '0.8rem', sm: '1rem' },
-                            textTransform: 'uppercase',
-                            color: palette.primary.red,
-                            letterSpacing: '2px',
-                        }}
-                    >
-                        Galerie
-                    </Typography>
-                    <Typography
-                        variant="h2"
-                        sx={{
-                            fontWeight: 'bold',
-                            fontSize: { xs: '1.5rem', sm: '2.5rem', md: '3rem' },
-                            color: palette.primary.dark,
-                            textTransform: 'uppercase',
-                            lineHeight: 1.2,
-                        }}
-                    >
-                        Photos du{' '}
-                        <Box 
-                            component="span" 
-                            sx={{ 
-                                color: palette.primary.red,
-                                textShadow: '0 0 20px rgba(255, 107, 107, 0.3)',
-                            }}
-                        >
-                            SIXTE
-                        </Box>
-                    </Typography>
-                </Box>
+            <Box sx={{ backgroundColor: sixte.cream, minHeight: '100vh' }}>
+                <Box sx={{ maxWidth: '1400px', margin: '0 auto', padding: { xs: '9rem 1.25rem 4rem', md: '11rem 3rem 5rem' } }}>
+                    <SectionHeading align="left" kicker="Galerie" title={<>Photos du <Accent>SIXTE</Accent></>} />
 
-                {/* Photos Grid */}
-                <Box 
-                    sx={{
-                        width: { xs: '90%', md: '90%', lg: '100%' },
-                        maxWidth: '1400px',
-                        margin: '0 auto',
-                        padding: { xs: '2rem 1rem', md: '3rem 0.5rem', lg: '3rem 2rem' },
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(2, 1fr)',
-                        gap: { xs: '1rem', sm: '1.5rem', md: '2rem' },
-                    }}
-                >
-                    {photos.map((photo, index) => (
+                    {/* Photos Grid : la première photo prend toute la largeur (et la dernière aussi s'il en reste une seule sur sa ligne) */}
+                    <Box
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
+                            gap: { xs: '0.75rem', md: '1rem' },
+                        }}
+                    >
+                        {photos.map((photo, index) => {
+                            const wide = index === 0 || (index === photos.length - 1 && photos.length % 2 === 0);
+                            return (
+                            <Box
+                                key={index}
+                                sx={{
+                                    overflow: 'hidden',
+                                    border: rule,
+                                    gridColumn: { sm: wide ? 'span 2' : 'auto' },
+                                    aspectRatio: { xs: '4/3', sm: wide ? '21/9' : '4/3' },
+                                    backgroundColor: sixte.sand,
+                                    '&:hover img': {
+                                        transform: 'scale(1.04)',
+                                    },
+                                }}
+                            >
+                                <Box
+                                    component="img"
+                                    src={photo.src}
+                                    alt={photo.alt}
+                                    sx={{
+                                        width: '100%',
+                                        height: '100%',
+                                        objectFit: 'cover',
+                                        display: 'block',
+                                        transition: 'transform 0.5s ease',
+                                    }}
+                                />
+                            </Box>
+                            );
+                        })}
+                    </Box>
+
+                    {/* Pics Section */}
+                    <Box
+                        sx={{
+                            mt: { xs: '3rem', md: '5rem' },
+                            display: 'flex',
+                            flexDirection: { xs: 'column', md: 'row' },
+                            alignItems: { xs: 'flex-start', md: 'center' },
+                            justifyContent: 'space-between',
+                            gap: '2rem',
+                            borderTop: rule,
+                            paddingTop: '2.5rem',
+                        }}
+                    >
+                        <Box>
+                            <Typography
+                                sx={{
+                                    color: sixte.ink,
+                                    fontSize: { xs: '1rem', md: '1.2rem' },
+                                    lineHeight: 1.7,
+                                }}
+                            >
+                                Merci à{' '}
+                                <Box component="span" sx={{ color: sixte.pink, fontWeight: 800 }}>
+                                    Pics
+                                </Box>
+                                {' '}pour les magnifiques photos !
+                            </Typography>
+                            <Typography
+                                sx={{
+                                    fontFamily: fonts.display,
+                                    color: sixte.ink,
+                                    fontSize: { xs: '1.6rem', md: '2.2rem' },
+                                    fontWeight: 900,
+                                    textTransform: 'uppercase',
+                                    lineHeight: 1,
+                                    mt: '0.5rem',
+                                }}
+                            >
+                                Retrouvez la galerie complète sur leur site :
+                            </Typography>
+                        </Box>
+
                         <Box
-                            key={index}
+                            component="a"
+                            href="https://galerie.pics/galerie/sixte-2026"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             sx={{
-                                position: 'relative',
-                                overflow: 'hidden',
-                                borderRadius: '20px',
-                                boxShadow: '0 10px 40px rgba(0, 0, 0, 0.1)',
-                                transition: 'all 0.3s ease',
-                                border: '2px solid rgba(255, 255, 255, 0.3)',
-                                aspectRatio: '4/3',
-                                '&::before': {
-                                    content: '""',
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    width: '100%',
-                                    height: '4px',
-                                    background: `linear-gradient(90deg, ${palette.primary.red} 0%, transparent 100%)`,
-                                    transform: 'scaleX(0)',
-                                    transformOrigin: 'left',
-                                    transition: 'transform 0.3s ease',
-                                    zIndex: 1,
-                                },
-                                '&:hover': {
-                                    transform: 'translateY(-10px)',
-                                    boxShadow: '0 20px 60px rgba(255, 107, 107, 0.3)',
-                                    border: `2px solid ${palette.primary.red}`,
-                                },
-                                '&:hover::before': {
-                                    transform: 'scaleX(1)',
-                                },
-                                '&:hover img': {
-                                    transform: 'scale(1.05)',
-                                },
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '1.25rem',
+                                padding: '1rem 1.5rem',
+                                backgroundColor: sixte.white,
+                                border: rule,
+                                textDecoration: 'none',
+                                flexShrink: 0,
+                                transition: 'background-color 0.2s ease',
+                                '&:hover': { backgroundColor: sixte.sand },
+                                '&:hover .pics-cta': { color: sixte.pink },
                             }}
                         >
                             <Box
                                 component="img"
-                                src={photo.src}
-                                alt={photo.alt}
+                                src="/images/Logopics.png"
+                                alt="Pics Logo"
                                 sx={{
-                                    width: '100%',
-                                    height: '100%',
-                                    objectFit: 'cover',
-                                    transition: 'transform 0.3s ease',
+                                    width: { xs: '5rem', md: '6rem' },
+                                    height: 'auto',
+                                    objectFit: 'contain',
                                 }}
                             />
+                            <Typography
+                                className="pics-cta"
+                                sx={{
+                                    color: sixte.blue,
+                                    fontWeight: 700,
+                                    fontSize: { xs: '0.9rem', md: '1rem' },
+                                    textTransform: 'uppercase',
+                                    letterSpacing: '0.1em',
+                                    transition: 'color 0.2s ease',
+                                }}
+                            >
+                                Cliquez pour voir toutes les photos →
+                            </Typography>
                         </Box>
-                    ))}
-                </Box>
-
-                {/* Pics Section */}
-                <Box 
-                    sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexDirection: 'column',
-                        padding: { xs: '3rem 1.5rem', md: '5rem 3rem' },
-                        backgroundColor: 'white',
-                        gap: '2rem',
-                    }}
-                >
-                    <Typography 
-                        sx={{
-                            color: palette.primary.dark,
-                            fontSize: { xs: '0.9rem', sm: '1rem', md: '1.2rem' },
-                            textAlign: 'center',
-                            maxWidth: '800px',
-                            lineHeight: 1.8,
-                            paddingX: { xs: '1rem', md: '0' },
-                        }}
-                    >
-                        Merci à{' '}
-                        <Box 
-                            component="span" 
-                            sx={{ 
-                                color: palette.primary.red,
-                                fontWeight: 'bold',
-                            }}
-                        >
-                            Pics
-                        </Box>
-                        {' '}pour les magnifiques photos !
-                    </Typography>
-                    
-                    <Typography 
-                        sx={{
-                            color: palette.primary.dark,
-                            fontSize: { xs: '1rem', sm: '1.2rem', md: '1.5rem' },
-                            textAlign: 'center',
-                            fontWeight: 'bold',
-                            marginTop: '1rem',
-                            paddingX: { xs: '1rem', md: '0' },
-                        }}
-                    >
-                        Retrouvez la galerie complète sur leur site :
-                    </Typography>
-
-                    <Box
-                        component="a"
-                        href="https://galerie.pics/galerie/sixte-2026"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            gap: '1rem',
-                            padding: { xs: '1.5rem 2rem', md: '2rem 3rem' },
-                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                            borderRadius: '20px',
-                            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.1)',
-                            border: '2px solid rgba(255, 255, 255, 0.3)',
-                            transition: 'all 0.3s ease',
-                            textDecoration: 'none',
-                            cursor: 'pointer',
-                            position: 'relative',
-                            overflow: 'hidden',
-                            width: { xs: '90%', sm: 'auto' },
-                            maxWidth: { xs: '400px', md: 'none' },
-                            '&::before': {
-                                content: '""',
-                                position: 'absolute',
-                                top: 0,
-                                left: 0,
-                                width: '100%',
-                                height: '4px',
-                                background: `linear-gradient(90deg, ${palette.primary.red} 0%, transparent 100%)`,
-                                transform: 'scaleX(0)',
-                                transformOrigin: 'left',
-                                transition: 'transform 0.3s ease',
-                            },
-                            '&:hover': {
-                                transform: 'translateY(-10px)',
-                                boxShadow: '0 20px 60px rgba(255, 107, 107, 0.3)',
-                                border: `2px solid ${palette.primary.red}`,
-                            },
-                            '&:hover::before': {
-                                transform: 'scaleX(1)',
-                            },
-                        }}
-                    >
-                        <Box
-                            component="img"
-                            src="/images/Logopics.png"
-                            alt="Pics Logo"
-                            sx={{
-                                width: { xs: '8rem', md: '10rem' },
-                                height: 'auto',
-                                objectFit: 'contain',
-                            }}
-                        />
-                        <Typography
-                            sx={{
-                                color: palette.primary.red,
-                                fontWeight: 'bold',
-                                fontSize: { xs: '0.9rem', md: '1rem' },
-                                textTransform: 'uppercase',
-                                letterSpacing: '1px',
-                            }}
-                        >
-                            Cliquez pour voir toutes les photos →
-                        </Typography>
                     </Box>
                 </Box>
 

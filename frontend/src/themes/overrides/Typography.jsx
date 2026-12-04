@@ -4,7 +4,6 @@ export default function Typography(theme) {
             styleOverrides: {
                 root: {
                     color: theme.palette.text.primary,
-                    fontFamily: theme.typography.fontFamily,
                 },
                 separator: {
                     color: theme.palette.text.disabled,

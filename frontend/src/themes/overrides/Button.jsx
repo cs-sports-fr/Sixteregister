@@ -12,19 +12,19 @@ export default function Button(theme) {
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    borderRadius: '0.375rem', // équivalent à rounded-md
+                    borderRadius: '2px',
                     padding: '0.5rem 1rem', // px-4 py-2
                     height: '2.5rem', // h-10
                     width: '100%', // w-full
                     fontSize: '0.875rem', // text-sm
-                    fontWeight: 'medium', // font-medium
+                    fontWeight: 700,
                     lineHeight: 1.75, // Ajustement pour text-sm
                     color: theme.palette.primary.contrastText, // text-primary-foreground
-                    transition: 'background-color 0.3s', // transition-colors
+                    transition: 'background-color 0.2s ease', // transition-colors
                     textTransform: 'none', // normal-case
-                    backgroundColor: "#093274", // hover:bg-primary/90
+                    backgroundColor: theme.palette.sixte.blue,
                     '&:hover': {
-                        backgroundColor: "#093274", // hover:bg-primary/90
+                        backgroundColor: theme.palette.sixte.blueDeep,
                     },
                     '&.Mui-disabled': {
                         pointerEvents: 'none', // disabled:pointer-events-none
@@ -38,6 +38,14 @@ export default function Button(theme) {
                         ringOffsetColor: theme.palette.background.paper, // ring-offset-background
                     },
                     boxShadow: 'none', // Assurez que le boxShadow soit désactivé par défaut
+                },
+
+                // Les boutons « contour » (variant="outlined") gardent un fond transparent
+                outlined: {
+                    backgroundColor: 'transparent',
+                    '&:hover': {
+                        backgroundColor: alpha(theme.palette.sixte.pink, 0.08),
+                    },
                 },
 
                 lighter: {

@@ -1,9 +1,45 @@
 import React, { useState } from 'react';
-import { Box, Typography, IconButton, Collapse, Link, Button } from '@mui/material';
+import { Box, Typography, Collapse, Link, Button } from '@mui/material';
 import LayoutUnauthenticated from '../../components/layouts/LayoutUnauthenticated';
 import Footer from '../../components/footer/footer';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import palette from '../../themes/palette';
+import AddIcon from '@mui/icons-material/Add';
+import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
+import { sixte, fonts, rule } from '../../themes/sixte';
+import SectionHeading, { Accent } from '../../components/vitrine/SectionHeading';
+
+// Style commun des textes de réponse
+const answerSx = {
+    color: sixte.ink,
+    fontSize: { xs: '1rem', md: '1.1rem' },
+    lineHeight: 1.8,
+};
+
+// Mise en avant des prix
+const priceStyle = { color: sixte.blue, fontWeight: 800 };
+
+const downloadButtonSx = {
+    width: 'fit-content',
+    height: 'auto',
+    backgroundColor: sixte.pink,
+    color: sixte.white,
+    borderRadius: '2px',
+    fontWeight: 700,
+    letterSpacing: '0.04em',
+    padding: '0.75rem 1.5rem',
+    gap: '0.5rem',
+    '&:hover': {
+        backgroundColor: sixte.pinkDeep,
+    },
+};
+
+const mailLinkSx = {
+    color: sixte.blue,
+    fontWeight: 700,
+    textDecorationColor: sixte.blue,
+    textUnderlineOffset: '3px',
+    wordBreak: 'break-all',
+    '&:hover': { color: sixte.pink, textDecorationColor: sixte.pink },
+};
 
 const FaqPractical = () => {
     const isDarkMode = false;
@@ -21,47 +57,26 @@ const FaqPractical = () => {
         {
             question: "Règlements officiels du tournoi",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                            marginBottom: '1.5rem',
-                        }}
-                    >
+                <Box>
+                    <Typography sx={{ ...answerSx, marginBottom: '1.5rem' }}>
                         Consultez les règlements officiels du tournoi pour connaître toutes les modalités de participation :
                     </Typography>
-                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: '1rem' }}>
                         <Button
                             variant="contained"
                             href="/CGI/Reglement_F_2026_SIXTE.pdf"
                             target="_blank"
-                            sx={{
-                                backgroundColor: palette.primary.red,
-                                color: 'white',
-                                padding: '0.75rem 1.5rem',
-                                '&:hover': {
-                                    backgroundColor: '#e55a5a',
-                                },
-                            }}
+                            sx={downloadButtonSx}
                         >
-                            📄 Télécharger le Règlement Féminin 2026
+                            <FileDownloadOutlinedIcon /> Télécharger le Règlement Féminin 2026
                         </Button>
                         <Button
                             variant="contained"
                             href="/CGI/Reglement_M_2026_SIXTE.pdf"
                             target="_blank"
-                            sx={{
-                                backgroundColor: palette.primary.red,
-                                color: 'white',
-                                padding: '0.75rem 1.5rem',
-                                '&:hover': {
-                                    backgroundColor: '#e55a5a',
-                                },
-                            }}
+                            sx={downloadButtonSx}
                         >
-                            📄 Télécharger le Règlement Masculin 2026
+                            <FileDownloadOutlinedIcon /> Télécharger le Règlement Masculin 2026
                         </Button>
                     </Box>
                 </Box>
@@ -70,45 +85,29 @@ const FaqPractical = () => {
         {
             question: "Déroulement de la journée",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            mb: 2,
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        Le Tournoi se déroule sur toute la journée avec 32 équipes pour les hommes et 12 pour les femmes. Le matin se jouera la phase de poule, et l&apos;après-midi auront lieu la phase finale et le tournoi de consolantes.
-                        Entre-temps, vous aurez l&apos;occasion de reprendre des forces avec un repas chaud de qualité.
-                        L&apos;après-midi, vous aurez aussi la possibilité d&apos;une visite exceptionnelle du musée des Bleus,
-                        prendre des photos devant la coupe du monde...
-                    </Typography>
-                </Box>
+                <Typography sx={answerSx}>
+                    Le Tournoi se déroule sur toute la journée avec 32 équipes pour les hommes et 12 pour les femmes. Le matin se jouera la phase de poule, et l&apos;après-midi auront lieu la phase finale et le tournoi de consolantes.
+                    Entre-temps, vous aurez l&apos;occasion de reprendre des forces avec un repas chaud de qualité.
+                    L&apos;après-midi, vous aurez aussi la possibilité d&apos;une visite exceptionnelle du musée des Bleus,
+                    prendre des photos devant la coupe du monde...
+                </Typography>
             )
         },
         {
             question: "Comment accéder aux infrastructures ? ",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            mb: 2,
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
+                <Box>
+                    <Typography sx={{ ...answerSx, mb: 2 }}>
                         L&apos;organisation ne prévoit pas de moyens de transports pour rejoindre le tournoi ;
                         les participants doivent se rendre en voiture ou en car sur place
                         (Château de Montjoye, 78120 Clairefontaine-en-Yvelines) (parking disponible).
                     </Typography>
-                    <Box sx={{ width: '100%', height: '400px' }}>
+                    <Box sx={{ width: '100%', height: '400px', border: rule }}>
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2637.6111544623736!2d1.9163921766155874!3d48.617285971300426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e42f49b781a471%3A0xf4de842ec780a674!2sCentre%20National%20du%20Football!5e0!3m2!1sfr!2sfr!4v1734372630446!5m2!1sfr!2sfr"
                             width="100%"
                             height="100%"
-                            style={{ border: 0 }}
+                            style={{ border: 0, display: 'block' }}
                             allowFullScreen=""
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
@@ -120,154 +119,81 @@ const FaqPractical = () => {
         {
             question: "Quel sont les tarifs et qu'incluent-ils ? ",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        L&apos;inscription au tournoi est de <strong style={{ color: palette.primary.red }}>48€</strong> par participant.
-                        <br />
-                        Pour les boursiers, elle s&apos;élève à <strong style={{ color: palette.primary.red }}>30€</strong> sous présentation du justificatif.
-                        <br />
-                        Pour les électrocentraliens, elle s&apos;élève à <strong style={{ color: palette.primary.red }}>37€</strong> sous présentation du justificatif.
-                        <br />
-                        <br />
+                <Typography sx={answerSx}>
+                    L&apos;inscription au tournoi est de <strong style={priceStyle}>48€</strong> par participant.
+                    <br />
+                    Pour les boursiers, elle s&apos;élève à <strong style={priceStyle}>30€</strong> sous présentation du justificatif.
+                    <br />
+                    Pour les électrocentraliens, elle s&apos;élève à <strong style={priceStyle}>37€</strong> sous présentation du justificatif.
+                    <br />
+                    <br />
 
-                        Elle inclut la collation du matin, le repas, la visite du musée ou vestiaire des bleus et le tournoi
-                        avec ses diverses activités.
-                        <br /><br />
-                    </Typography>
-                </Box>
+                    Elle inclut la collation du matin, le repas, la visite du musée ou vestiaire des bleus et le tournoi
+                    avec ses diverses activités.
+                </Typography>
             )
         },
         {
             question: "Est-ce que les coachs et les supporters peuvent venir ?",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        Les coachs et les supporters <strong>ne peuvent pas</strong> venir au Sixte, seuls les
-                        joueurs étudiants le peuvent en s&apos;inscrivant en équipe sur le site.
-                    </Typography>
-                </Box>
+                <Typography sx={answerSx}>
+                    Les coachs et les supporters <strong>ne peuvent pas</strong> venir au Sixte, seuls les
+                    joueurs étudiants le peuvent en s&apos;inscrivant en équipe sur le site.
+                </Typography>
             )
         },
         {
             question: "Combien d’équipes une école peut-elle inscrire ?",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        Une école peut inscrire au plus deux équipes dans le tournoi féminin et deux dans le
-                        tournoi masculin. Si elle en inscrit deux dans un tournoi, l&apos;équipe &quot;deux&quot; restera en
-                        liste d&apos;attente et ne pourra être validée avant le 15 janvier, date à laquelle elle
-                        pourra être validée si son dossier est complet (paiement + chartes) et s&apos;il reste
-                        de la place.
-                    </Typography>
-                </Box>
+                <Typography sx={answerSx}>
+                    Une école peut inscrire au plus deux équipes dans le tournoi féminin et deux dans le
+                    tournoi masculin. Si elle en inscrit deux dans un tournoi, l&apos;équipe &quot;deux&quot; restera en
+                    liste d&apos;attente et ne pourra être validée avant le 15 janvier, date à laquelle elle
+                    pourra être validée si son dossier est complet (paiement + chartes) et s&apos;il reste
+                    de la place.
+                </Typography>
             )
         },
         {
             question: "L’inscription sur le site me réserve-t-elle la place ?",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        L&apos;inscription ne peut être validée qu&apos;une fois toutes les chartes signées
-                        et les justificatifs de bourse envoyés par mail, l&apos;inscription seule ne réserve pas la place.
-                    </Typography>
-                </Box>
+                <Typography sx={answerSx}>
+                    L&apos;inscription ne peut être validée qu&apos;une fois toutes les chartes signées
+                    et les justificatifs de bourse envoyés par mail, l&apos;inscription seule ne réserve pas la place.
+                </Typography>
             )
         },
         {
             question: "Quel matériel prévoir ?",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        Le matériel que doivent prévoir les joueurs : chaussures à crampons moulés
-                        (les crampons vissés sont interdits sur terrains synthétiques), protège-tibias,
-                        ballons d&apos;échauffement (ballons non prêtés).
-                    </Typography>
-                </Box>
+                <Typography sx={answerSx}>
+                    Le matériel que doivent prévoir les joueurs : chaussures à crampons moulés
+                    (les crampons vissés sont interdits sur terrains synthétiques), protège-tibias,
+                    ballons d&apos;échauffement (ballons non prêtés).
+                </Typography>
             )
         },
         {
             question: "Que propose la buvette ?",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        La buvette propose des boissons chaudes et froides.
-                    </Typography>
-                </Box>
+                <Typography sx={answerSx}>
+                    La buvette propose des boissons chaudes et froides.
+                </Typography>
             )
         },
         {
             question: "Une autre question ?",
             answer: (
-                <Box sx={{ mt: 2 }}>
-                    <Typography
-                        sx={{
-                            color: 'rgba(255, 255, 255, 0.9)',
-                            fontSize: { xs: '1rem', md: '1.1rem' },
-                            lineHeight: 1.8,
-                        }}
-                    >
-                        Envoie un mail à{" "}
-                        <Link
-                            href="mailto:octave.desurmont@student-cs.fr"
-                            sx={{ 
-                                textDecoration: 'none',
-                                color: palette.primary.red,
-                                fontWeight: 'bold',
-                                '&:hover': { textDecoration: 'underline' }
-                            }}
-                        >
-                            octave.desurmont@student-cs.fr
-                        </Link>
-                        {" "}ou{" "}
-                        <Link
-                            href="mailto:felicie.tripard@student-cs.fr"
-                            sx={{ 
-                                textDecoration: 'none',
-                                color: palette.primary.red,
-                                fontWeight: 'bold',
-                                '&:hover': { textDecoration: 'underline' }
-                            }}
-                        >
-                            felicie.tripard@student-cs.fr
-                        </Link>
-                    </Typography>
-                </Box>
+                <Typography sx={answerSx}>
+                    Envoie un mail à{" "}
+                    <Link href="mailto:octave.desurmont@student-cs.fr" sx={mailLinkSx}>
+                        octave.desurmont@student-cs.fr
+                    </Link>
+                    {" "}ou{" "}
+                    <Link href="mailto:felicie.tripard@student-cs.fr" sx={mailLinkSx}>
+                        felicie.tripard@student-cs.fr
+                    </Link>
+                </Typography>
             )
         },
     ];
@@ -275,140 +201,90 @@ const FaqPractical = () => {
     return (
         <LayoutUnauthenticated isDarkMode={isDarkMode}>
             <Box
-                component="div"
                 sx={{
-                    position: 'relative',
-                    display: 'flex',
-                    flexDirection: 'column',
                     minHeight: '100vh',
-                    background: `linear-gradient(135deg, ${palette.primary.dark} 0%, #0a2540 100%)`,
-                    alignItems: 'center',
-                    width: '100%',
-                    overflow: 'hidden'
+                    backgroundColor: sixte.cream,
+                    padding: { xs: '9rem 1.25rem 4rem', md: '11rem 3rem 6rem' },
                 }}
             >
-                {/* Header Title */}
-                <Box 
-                    sx={{ 
-                        height: 'auto',
-                        width: '100%', 
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'center', 
-                        alignItems: 'center',
-                        paddingTop: { xs: '10rem', md: '12rem' },
-                        paddingBottom: '3rem',
-                        textAlign: 'center',
-                    }}
-                >
-                    <Typography
-                        variant="h2"
-                        sx={{
-                            fontWeight: '600',
-                            marginBottom: '0.5rem',
-                            fontSize: { xs: '0.9rem', sm: '1rem' },
-                            textTransform: 'uppercase',
-                            color: palette.primary.red,
-                            letterSpacing: '2px',
-                        }}
-                    >
-                        FAQ
-                    </Typography>
-                    <Typography
-                        variant="h2"
-                        sx={{
-                            fontWeight: 'bold',
-                            fontSize: { xs: '2rem', sm: '3rem' },
-                            color: 'white',
-                            textTransform: 'uppercase',
-                        }}
-                    >
-                        Infos{' '}
-                        <Box 
-                            component="span" 
-                            sx={{ 
-                                color: palette.primary.red,
-                                textShadow: '0 0 20px rgba(255, 107, 107, 0.3)',
-                            }}
-                        >
-                            PRATIQUES
-                        </Box>
-                    </Typography>
-                </Box>
+                <Box sx={{ maxWidth: '1000px', margin: '0 auto' }}>
+                    <SectionHeading align="left" kicker="FAQ" title={<>Infos <Accent>PRATIQUES</Accent></>} />
 
-                {/* Collapsible FAQ Entries */}
-                <Box sx={{ width: '90%', maxWidth: '1200px', paddingBottom: '4rem' }}>
-                    {faqEntries.map((item, index) => (
-                        <Box 
-                            key={index} 
-                            sx={{ 
-                                mb: 3,
-                                animation: `fadeIn 0.5s ease-out ${index * 0.1}s`,
-                                animationFillMode: 'backwards',
-                                '@keyframes fadeIn': {
-                                    '0%': { opacity: 0, transform: 'translateY(20px)' },
-                                    '100%': { opacity: 1, transform: 'translateY(0)' },
-                                },
-                            }}
-                        >
-                            <Box
-                                onClick={() => handleExpandClick(index)}
-                                sx={{
-                                    p: { xs: 2, md: 3 },
-                                    backgroundColor: expandedIndices.includes(index) 
-                                        ? 'rgba(255, 255, 255, 0.15)' 
-                                        : 'rgba(255, 255, 255, 0.05)',
-                                    backdropFilter: 'blur(10px)',
-                                    borderRadius: '20px',
-                                    border: expandedIndices.includes(index)
-                                        ? `2px solid ${palette.primary.red}`
-                                        : '2px solid rgba(255, 255, 255, 0.1)',
-                                    transition: 'all 0.3s ease',
-                                    cursor: 'pointer',
-                                    boxShadow: expandedIndices.includes(index)
-                                        ? '0 10px 40px rgba(255, 107, 107, 0.3)'
-                                        : '0 5px 20px rgba(0, 0, 0, 0.2)',
-                                    '&:hover': {
-                                        backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                                        transform: 'translateY(-5px)',
-                                        boxShadow: '0 15px 50px rgba(255, 107, 107, 0.4)',
-                                        border: `2px solid ${palette.primary.red}`,
-                                    }
-                                }}
-                            >
-                                {/* Question row */}
-                                <Box sx={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                                    <IconButton 
-                                        sx={{ 
-                                            display: { xs: 'none', sm: 'flex' },
-                                            color: palette.primary.red,
-                                            transition: 'transform 0.3s ease',
-                                            transform: expandedIndices.includes(index) ? 'rotate(180deg)' : 'rotate(0deg)',
+                    {/* Liste des questions : une ligne par question, séparées par des filets */}
+                    <Box sx={{ borderTop: rule }}>
+                        {faqEntries.map((item, index) => {
+                            const open = expandedIndices.includes(index);
+                            return (
+                                <Box key={index} sx={{ borderBottom: rule }}>
+                                    {/* Question row */}
+                                    <Box
+                                        onClick={() => handleExpandClick(index)}
+                                        sx={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: { xs: '1rem', md: '1.5rem' },
+                                            padding: { xs: '1.25rem 0', md: '1.5rem 0' },
+                                            cursor: 'pointer',
+                                            '&:hover .faq-question': { color: sixte.blue },
+                                            '&:hover .faq-icon': { backgroundColor: sixte.pink, borderColor: sixte.pink, color: sixte.white },
                                         }}
                                     >
-                                        <ExpandMoreIcon sx={{ fontSize: '2rem' }} />
-                                    </IconButton>
-                                    <Typography 
-                                        sx={{ 
-                                            color: 'white', 
-                                            fontWeight: 'bold', 
-                                            fontSize: { xs: '1.1rem', md: '1.3rem' },
-                                            letterSpacing: '0.5px',
-                                        }}
-                                    >
-                                        {item.question}
-                                    </Typography>
-                                </Box>
-
-                                {/* Collapsible content */}
-                                <Collapse in={expandedIndices.includes(index)} timeout="auto" unmountOnExit>
-                                    <Box sx={{ mt: 3, pl: { xs: 0, sm: '3.5rem' } }}>
-                                        {item.answer}
+                                        <Typography
+                                            sx={{
+                                                fontFamily: fonts.display,
+                                                fontWeight: 800,
+                                                fontSize: { xs: '1.2rem', md: '1.4rem' },
+                                                color: sixte.pink,
+                                                minWidth: '2rem',
+                                            }}
+                                        >
+                                            {String(index + 1).padStart(2, '0')}
+                                        </Typography>
+                                        <Typography
+                                            className="faq-question"
+                                            sx={{
+                                                flex: 1,
+                                                fontFamily: fonts.display,
+                                                fontWeight: 800,
+                                                fontSize: { xs: '1.5rem', md: '2rem' },
+                                                lineHeight: 1.05,
+                                                textTransform: 'uppercase',
+                                                color: open ? sixte.blue : sixte.ink,
+                                                transition: 'color 0.2s ease',
+                                            }}
+                                        >
+                                            {item.question}
+                                        </Typography>
+                                        {/* Icône « + » qui tourne en « × » quand la réponse est ouverte */}
+                                        <Box
+                                            className="faq-icon"
+                                            sx={{
+                                                flexShrink: 0,
+                                                width: '2.5rem',
+                                                height: '2.5rem',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                border: open ? `2px solid ${sixte.pink}` : rule,
+                                                backgroundColor: open ? sixte.pink : 'transparent',
+                                                color: open ? sixte.white : sixte.ink,
+                                                transition: 'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease',
+                                            }}
+                                        >
+                                            <AddIcon sx={{ transform: open ? 'rotate(45deg)' : 'rotate(0deg)', transition: 'transform 0.25s ease' }} />
+                                        </Box>
                                     </Box>
-                                </Collapse>
-                            </Box>
-                        </Box>
-                    ))}
+
+                                    {/* Collapsible content */}
+                                    <Collapse in={open} timeout="auto" unmountOnExit>
+                                        <Box sx={{ pb: '2rem', pl: { xs: 0, sm: '3.5rem' }, pr: { xs: 0, sm: '4rem' } }}>
+                                            {item.answer}
+                                        </Box>
+                                    </Collapse>
+                                </Box>
+                            );
+                        })}
+                    </Box>
                 </Box>
             </Box>
             <Footer />

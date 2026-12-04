@@ -4,10 +4,10 @@ export default function TextField() {
             styleOverrides: {
                 root: {
                     '&:hover .MuiOutlinedInput-notchedOutline': {
-                        borderColor: '#093274', // Hover color
+                        borderColor: '#275BB4', // Hover color (bleu de la charte)
                     },
                     '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                        borderColor: '#093274', // Focused color
+                        borderColor: '#275BB4', // Focused color (bleu de la charte)
                         borderWidth: '2px', // Thicker border on focus
                     },
                     height: '2.5rem',

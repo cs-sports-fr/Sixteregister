@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Box, Typography, Fade, useMediaQuery } from '@mui/material';
 import LayoutUnauthenticated from "../../components/layouts/LayoutUnauthenticated";
-import palette from "../../themes/palette";
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import { sixte, fonts, rule } from "../../themes/sixte";
+import SectionHeading, { Accent } from "../../components/vitrine/SectionHeading";
 
 const ResultsPage = () => {
     const [selectedYear, setSelectedYear] = useState('2025M');
@@ -100,349 +100,121 @@ const ResultsPage = () => {
 
     const results = resultsData[selectedYear] || [];
 
+    // Les trois marches du podium, dans l'ordre d'affichage (2e, 1er, 3e sur grand écran)
+    const steps = [
+        { place: 2, label: '2ÈME', team: results[1]?.team, height: { md: '260px' }, bg: sixte.blue, fg: sixte.cream, order: { xs: 2, md: 1 }, delay: '0.1s' },
+        { place: 1, label: '1ÈRE', team: results[0]?.team, height: { md: '340px' }, bg: sixte.pink, fg: sixte.white, order: { xs: 1, md: 2 }, delay: '0s' },
+        { place: 3, label: '3ÈME', team: results[2]?.team, height: { md: '200px' }, bg: sixte.ink, fg: sixte.cream, order: { xs: 3, md: 3 }, delay: '0.2s' },
+    ];
+
     return (
         <LayoutUnauthenticated>
-            {/* Header Section with modern styling */}
-            <Box 
-                sx={{ 
-                    height: 'auto',
-                    width: '100%', 
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center', 
-                    alignItems: 'center',
-                    paddingTop: { xs: '10rem', md: '12rem' },
-                    paddingBottom: '3rem',
-                    textAlign: 'center',
-                }}
-            >
-                <Typography
-                    variant="h2"
-                    sx={{
-                        fontWeight: '600',
-                        marginBottom: '0.5rem',
-                        fontSize: { xs: '0.9rem', sm: '1rem' },
-                        textTransform: 'uppercase',
-                        color: palette.primary.red,
-                        letterSpacing: '2px',
-                    }}
-                >
-                    Palmarès
-                </Typography>
-                <Typography
-                    variant="h2"
-                    sx={{
-                        fontWeight: 'bold',
-                        fontSize: { xs: '2rem', sm: '3rem' },
-                        color: palette.primary.dark,
-                        textTransform: 'uppercase',
-                    }}
-                >
-                    Résultats du{' '}
-                    <Box 
-                        component="span" 
-                        sx={{ 
-                            color: palette.primary.red,
-                            textShadow: '0 0 20px rgba(255, 107, 107, 0.3)',
-                        }}
-                    >
-                        SIXTE
-                    </Box>
-                </Typography>
-            </Box>
+            <Box sx={{ minHeight: '100vh', backgroundColor: sixte.cream, padding: { xs: '9rem 1.25rem 4rem', md: '11rem 3rem 6rem' } }}>
+                <Box sx={{ maxWidth: '1200px', margin: '0 auto' }}>
+                    <SectionHeading align="left" kicker="Palmarès" title={<>Résultats du <Accent>SIXTE</Accent></>} />
 
-            {/* Years Navigation with glassmorphism */}
-            <Box
-                sx={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    backgroundColor: 'rgba(5, 25, 57, 0.95)',
-                    backdropFilter: 'blur(10px)',
-                    borderRadius: '20px',
-                    padding: '0.5rem',
-                    width: { xs: '95%', sm: 'fit-content' },
-                    maxWidth: '95%',
-                    marginX: 'auto',
-                    marginY: '3rem',
-                    boxShadow: '0 10px 40px rgba(0, 0, 0, 0.2)',
-                    border: '2px solid rgba(255, 255, 255, 0.1)',
-                    gap: '0.5rem',
-                }}
-            >
-                {visibleYears.map((year) => (
-                    <Box
-                        key={year}
-                        onClick={() => handleYearChange(year)}
-                        sx={{
-                            cursor: 'pointer',
-                            borderRadius: '15px',
-                            paddingX: { xs: '0.8rem', sm: '1rem', md: '1.5rem' },
-                            paddingY: { xs: '0.6rem', md: '0.75rem' },
-                            backgroundColor: selectedYear === year ? palette.primary.red : 'transparent',
-                            transition: 'all 0.3s ease',
-                            boxShadow: selectedYear === year ? '0 5px 20px rgba(255, 107, 107, 0.4)' : 'none',
-                            '&:hover': {
-                                backgroundColor: selectedYear === year ? palette.primary.red : 'rgba(255, 255, 255, 0.1)',
-                                transform: 'translateY(-2px)',
-                            },
-                        }}
-                    >
-                        <Typography
-                            sx={{
-                                color: 'white',
-                                fontWeight: 'bold',
-                                fontSize: { xs: '0.8rem', sm: '0.9rem', md: '1rem' },
-                                letterSpacing: '0.5px',
-                            }}
-                        >
-                            {year}
-                        </Typography>
-                    </Box>
-                ))}
-            </Box>
-
-            {/* Results Display with Podium Layout */}
-            <Fade in={!isFading} timeout={300}>
-                <Box
-                    sx={{
-                        // background: `linear-gradient(135deg, ${palette.primary.dark} 0%, #0a2540 100%)`,
-                        padding: { xs: '4rem 2rem', md: '6rem 4rem' },
-                        minHeight: '60vh',
-                    }}
-                >
+                    {/* Choix de l'édition : une rangée de cases, la case active est en bleu nuit */}
                     <Box
                         sx={{
                             display: 'flex',
-                            flexDirection: { xs: 'column', md: 'row' },
-                            justifyContent: 'center',
-                            alignItems: { xs: 'center', md: 'flex-end' },
-                            gap: { xs: '1.5rem', md: '1rem' },
-                            maxWidth: '1200px',
-                            margin: '0 auto',
-                            width: '100%',
+                            flexWrap: 'wrap',
+                            gap: '0.5rem',
+                            mb: { xs: '3rem', md: '4rem' },
                         }}
                     >
-                        {results.length >= 3 && (
-                            <>
-                                {/* 2nd Place - Left */}
+                        {visibleYears.map((year) => {
+                            const active = selectedYear === year;
+                            return (
                                 <Box
+                                    key={year}
+                                    onClick={() => handleYearChange(year)}
                                     sx={{
-                                        order: { xs: 2, md: 1 },
-                                        flex: 1,
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        alignItems: 'center',
-                                        animation: 'slideInLeft 0.6s ease-out',
-                                        '@keyframes slideInLeft': {
-                                            '0%': { opacity: 0, transform: 'translateX(-50px)' },
-                                            '100%': { opacity: 1, transform: 'translateX(0)' },
+                                        cursor: 'pointer',
+                                        border: rule,
+                                        paddingX: { xs: '0.8rem', md: '1.1rem' },
+                                        paddingY: '0.5rem',
+                                        backgroundColor: active ? sixte.ink : 'transparent',
+                                        color: active ? sixte.cream : sixte.ink,
+                                        fontFamily: fonts.display,
+                                        fontWeight: 800,
+                                        fontSize: { xs: '1rem', md: '1.2rem' },
+                                        letterSpacing: '0.04em',
+                                        transition: 'background-color 0.2s ease, color 0.2s ease',
+                                        '&:hover': {
+                                            backgroundColor: active ? sixte.ink : sixte.sand,
                                         },
                                     }}
                                 >
-                                    <Box
-                                        sx={{
-                                            backgroundColor: 'rgba(192, 192, 192, 0.95)',
-                                            backdropFilter: 'blur(10px)',
-                                            borderRadius: '20px',
-                                            padding: { xs: '2rem 1.5rem', md: '3rem 2rem' },
-                                            textAlign: 'center',
-                                            width: { xs: '90%', sm: '80%', md: '100%' },
-                                            maxWidth: { xs: '350px', md: 'none' },
-                                            minHeight: { xs: '180px', md: '280px' },
-                                            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)',
-                                            border: '3px solid rgba(192, 192, 192, 0.5)',
-                                            transition: 'all 0.3s ease',
-                                            position: 'relative',
-                                            '&:hover': {
-                                                transform: 'translateY(-10px)',
-                                                boxShadow: '0 20px 60px rgba(192, 192, 192, 0.4)',
-                                            },
-                                            '&::before': {
-                                                content: '""',
-                                                position: 'absolute',
-                                                top: 0,
-                                                left: 0,
-                                                width: '100%',
-                                                height: '6px',
-                                                background: 'linear-gradient(90deg, rgba(192, 192, 192, 1) 0%, transparent 100%)',
-                                            },
-                                        }}
-                                    >
-                                        <EmojiEventsIcon sx={{ fontSize: { xs: '3rem', md: '4rem' }, color: '#C0C0C0', marginBottom: '1rem' }} />
-                                        <Typography 
-                                            variant="h4" 
-                                            sx={{ 
-                                                fontWeight: 'bold', 
-                                                color: '#333',
-                                                marginBottom: { xs: '1rem', md: '1.5rem' },
-                                                fontSize: { xs: '1.3rem', md: '2rem' },
-                                            }}
-                                        >
-                                            2ÈME
-                                        </Typography>
-                                        <Typography 
-                                            variant="h5" 
-                                            sx={{ 
-                                                fontWeight: 'bold',
-                                                color: palette.primary.dark,
-                                                fontSize: { xs: '1rem', md: '1.5rem' },
-                                                textTransform: 'uppercase',
-                                                lineHeight: 1.3,
-                                            }}
-                                        >
-                                            {results[1]?.team}
-                                        </Typography>
-                                    </Box>
+                                    {year}
                                 </Box>
-
-                                {/* 1st Place - Center (Tallest) */}
-                                <Box
-                                    sx={{
-                                        order: { xs: 1, md: 2 },
-                                        flex: 1,
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        alignItems: 'center',
-                                        animation: 'slideInUp 0.6s ease-out',
-                                        '@keyframes slideInUp': {
-                                            '0%': { opacity: 0, transform: 'translateY(50px)' },
-                                            '100%': { opacity: 1, transform: 'translateY(0)' },
-                                        },
-                                    }}
-                                >
-                                    <Box
-                                        sx={{
-                                            backgroundColor: 'rgba(255, 215, 0, 0.95)',
-                                            backdropFilter: 'blur(10px)',
-                                            borderRadius: '20px',
-                                            padding: { xs: '2.5rem 1.5rem', md: '3rem 2rem' },
-                                            textAlign: 'center',
-                                            width: { xs: '90%', sm: '80%', md: '100%' },
-                                            maxWidth: { xs: '350px', md: 'none' },
-                                            minHeight: { xs: '220px', md: '360px' },
-                                            boxShadow: '0 15px 60px rgba(255, 215, 0, 0.5)',
-                                            border: '3px solid rgba(255, 215, 0, 0.8)',
-                                            transition: 'all 0.3s ease',
-                                            position: 'relative',
-                                            '&:hover': {
-                                                transform: 'translateY(-10px) scale(1.02)',
-                                                boxShadow: '0 25px 80px rgba(255, 215, 0, 0.6)',
-                                            },
-                                            '&::before': {
-                                                content: '""',
-                                                position: 'absolute',
-                                                top: 0,
-                                                left: 0,
-                                                width: '100%',
-                                                height: '8px',
-                                                background: 'linear-gradient(90deg, rgba(255, 215, 0, 1) 0%, transparent 100%)',
-                                            },
-                                        }}
-                                    >
-                                        <EmojiEventsIcon sx={{ fontSize: { xs: '3.5rem', md: '5rem' }, color: '#FFD700', marginBottom: '1rem' }} />
-                                        <Typography 
-                                            variant="h3" 
-                                            sx={{ 
-                                                fontWeight: 'bold', 
-                                                color: '#333',
-                                                marginBottom: { xs: '1rem', md: '1.5rem' },
-                                                fontSize: { xs: '1.8rem', md: '2.5rem' },
-                                            }}
-                                        >
-                                            1ÈRE
-                                        </Typography>
-                                        <Typography 
-                                            variant="h4" 
-                                            sx={{ 
-                                                fontWeight: 'bold',
-                                                color: palette.primary.dark,
-                                                fontSize: { xs: '1.3rem', md: '1.8rem' },
-                                                textTransform: 'uppercase',
-                                                lineHeight: 1.3,
-                                            }}
-                                        >
-                                            {results[0]?.team}
-                                        </Typography>
-                                    </Box>
-                                </Box>
-
-                                {/* 3rd Place - Right */}
-                                <Box
-                                    sx={{
-                                        order: { xs: 3, md: 3 },
-                                        flex: 1,
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        alignItems: 'center',
-                                        animation: 'slideInRight 0.6s ease-out',
-                                        '@keyframes slideInRight': {
-                                            '0%': { opacity: 0, transform: 'translateX(50px)' },
-                                            '100%': { opacity: 1, transform: 'translateX(0)' },
-                                        },
-                                    }}
-                                >
-                                    <Box
-                                        sx={{
-                                            backgroundColor: 'rgba(205, 127, 50, 0.95)',
-                                            backdropFilter: 'blur(10px)',
-                                            borderRadius: '20px',
-                                            padding: { xs: '2rem 1.5rem', md: '3rem 2rem' },
-                                            textAlign: 'center',
-                                            width: { xs: '90%', sm: '80%', md: '100%' },
-                                            maxWidth: { xs: '350px', md: 'none' },
-                                            minHeight: { xs: '180px', md: '240px' },
-                                            boxShadow: '0 10px 40px rgba(0, 0, 0, 0.3)',
-                                            border: '3px solid rgba(205, 127, 50, 0.5)',
-                                            transition: 'all 0.3s ease',
-                                            position: 'relative',
-                                            '&:hover': {
-                                                transform: 'translateY(-10px)',
-                                                boxShadow: '0 20px 60px rgba(205, 127, 50, 0.4)',
-                                            },
-                                            '&::before': {
-                                                content: '""',
-                                                position: 'absolute',
-                                                top: 0,
-                                                left: 0,
-                                                width: '100%',
-                                                height: '6px',
-                                                background: 'linear-gradient(90deg, rgba(205, 127, 50, 1) 0%, transparent 100%)',
-                                            },
-                                        }}
-                                    >
-                                        <EmojiEventsIcon sx={{ fontSize: { xs: '3rem', md: '3.5rem' }, color: '#CD7F32', marginBottom: '1rem' }} />
-                                        <Typography 
-                                            variant="h4" 
-                                            sx={{ 
-                                                fontWeight: 'bold', 
-                                                color: '#333',
-                                                marginBottom: { xs: '1rem', md: '1.5rem' },
-                                                fontSize: { xs: '1.3rem', md: '2rem' },
-                                            }}
-                                        >
-                                            3ÈME
-                                        </Typography>
-                                        <Typography 
-                                            variant="h5" 
-                                            sx={{ 
-                                                fontWeight: 'bold',
-                                                color: palette.primary.dark,
-                                                fontSize: { xs: '1rem', md: '1.5rem' },
-                                                textTransform: 'uppercase',
-                                                lineHeight: 1.3,
-                                            }}
-                                        >
-                                            {results[2]?.team}
-                                        </Typography>
-                                    </Box>
-                                </Box>
-                            </>
-                        )}
+                            );
+                        })}
                     </Box>
+
+                    {/* Podium : les marches montent depuis le sol à chaque changement d'édition */}
+                    <Fade in={!isFading} timeout={300}>
+                        <Box
+                            key={selectedYear}
+                            sx={{
+                                display: 'flex',
+                                flexDirection: { xs: 'column', md: 'row' },
+                                alignItems: { xs: 'stretch', md: 'flex-end' },
+                                gap: { xs: '1rem', md: '0.75rem' },
+                                borderBottom: { md: `6px solid ${sixte.ink}` },
+                                minHeight: { md: '360px' },
+                            }}
+                        >
+                            {results.length >= 3 && steps.map((step) => (
+                                <Box
+                                    key={step.place}
+                                    sx={{
+                                        order: step.order,
+                                        flex: 1,
+                                        height: step.height,
+                                        backgroundColor: step.bg,
+                                        color: step.fg,
+                                        padding: { xs: '1.5rem', md: '2rem' },
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        justifyContent: 'space-between',
+                                        gap: '1.5rem',
+                                        transformOrigin: 'bottom',
+                                        animation: `podiumUp 0.5s ease-out ${step.delay} backwards`,
+                                        '@keyframes podiumUp': {
+                                            '0%': { transform: 'scaleY(0.3)', opacity: 0 },
+                                            '100%': { transform: 'scaleY(1)', opacity: 1 },
+                                        },
+                                    }}
+                                >
+                                    <Typography
+                                        sx={{
+                                            fontFamily: fonts.display,
+                                            fontWeight: 900,
+                                            fontSize: step.place === 1 ? { xs: '4rem', md: '6rem' } : { xs: '3rem', md: '4.5rem' },
+                                            lineHeight: 0.85,
+                                            color: step.fg,
+                                        }}
+                                    >
+                                        {step.label}
+                                    </Typography>
+                                    <Typography
+                                        sx={{
+                                            fontFamily: fonts.display,
+                                            fontWeight: 800,
+                                            fontSize: step.place === 1 ? { xs: '1.6rem', md: '2.2rem' } : { xs: '1.3rem', md: '1.7rem' },
+                                            textTransform: 'uppercase',
+                                            lineHeight: 1,
+                                            color: step.fg,
+                                        }}
+                                    >
+                                        {step.team}
+                                    </Typography>
+                                </Box>
+                            ))}
+                        </Box>
+                    </Fade>
                 </Box>
-            </Fade>
+            </Box>
         </LayoutUnauthenticated>
     );
 };

@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { alpha } from '@mui/material/styles';
+import { sixte } from './sixte';
 
 // ----------------------------------------------------------------------
 
@@ -26,9 +27,9 @@ const GREY = {
 const PRIMARY = {
     lighter: '#f5dbf1',
     light: '#e193d5',
-    main: '#318ce7', //ble,
-    dark: 'rgba(5, 25, 57, 0.95)',
-    red: '#cf1427ff',
+    main: sixte.blue, // bleu de la charte
+    dark: sixte.ink, // bleu nuit (fonds sombres, textes)
+    red: sixte.pink, // couleur d'accent : rose de la charte (nom gardé pour ne rien casser)
     darker: '#b2d6f',
     contrastText: '#f3f7f4',
     contrastTextLight: '#350d2a',
@@ -37,8 +38,8 @@ const PRIMARY = {
 const SECONDARY = {
     // lighter: '#D6E4FF',
     light: '#F4F5F8', //grisclair
-    main: 'rgb(104, 106, 111)',//gris
-    dark: 'rgba(5, 25, 57, 0.95)',
+    main: sixte.inkSoft, // texte secondaire
+    dark: sixte.ink,
     // dark: '#222429',
     // darker: '#091A7A',
     contrastText: '#f3f7f4',
@@ -47,7 +48,7 @@ const SECONDARY = {
 const REGISTER = {
     lighter: '#C4CDD5',
     light: '#afc4e2',
-    main: '#093274', //bleu
+    main: sixte.blue, //bleu
 }
 const INFO = {
     // lighter: '#D0F2FF',
@@ -86,7 +87,7 @@ const ERROR = {
 };
 
 const NAVY_BLUE = {
-    main: '#093274',
+    main: sixte.blue,
     contrastText: '#ffffff',
 };
 
@@ -101,6 +102,7 @@ const palette = {
     error: ERROR,
     navy: NAVY_BLUE,
     grey: GREY,
+    sixte, // couleurs de la charte 2027 (voir themes/sixte.js)
     divider: alpha(GREY[100], 0.44),
     text: {
         primary: PRIMARY.contrastText,
